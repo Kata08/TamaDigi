@@ -51,10 +51,19 @@ carry real walk frames. It is the one version with TWO starters (Chicomon,
 Leafmon), so its egg goes through the starter picker; `imperial_test` pins the
 tree, including the three Imperialdramon modes chosen by care at the Mega.
 
-**The Renamon version (117-133)** is the Vital Bracelet DM Renamon EX Dim:
-17 Digimon, two idle frames each in `tools/sprites_vbdm/`, packed at x1
-(source_for() returns -2). It is the one version with a single Rookie, so
-`_ladder()` uses that Rookie for both Rookie slots. `renamon_test` pins it.
+**VITAL EX (117-163)** is the Renamon EX, Agnimon EX and Wolfmon EX trees of
+the Vital Bracelet DM, minus what other versions already have, two idle frames each in `tools/sprites_vbdm/`,
+packed at x1 (source_for() returns -2). Its trees run through other versions'
+Digimon, so those branches carry an eighth field, the version, and
+`DigiEvo.region` limits them to it (`Pet::evoRuleApplies`); they sit FIRST in
+EVOLUTIONS because the first matching branch wins, and `first_target` /
+`evolve_level` ignore them, so Ver.1's Greymon keeps its own evolvesTo. Its
+starters include Ver.1's Botamon (the Wolfmon tree's Baby I), which
+`pickEggSpecies` also draws. The evolution table has passed 255 entries, which
+outgrew every `uint8_t` loop over it: keep counters over DEX_COUNT/EVO_COUNT
+16-bit. Attacks are still
+stored as bytes (255 max), so EX Digimon reuse existing attacks.
+`vitalex_test` pins that Ver.1 and ALL are untouched.
 
 **The Adventure version was the first tree written by hand.** Its partners were on
 no 1997 V-Pet, so their sprites are Digimon Pendulum COLOR ones, committed in

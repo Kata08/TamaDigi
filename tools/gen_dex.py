@@ -108,11 +108,17 @@ def main():
       "  uint8_t minCare, maxCare;    // care mistakes\n"
       "  uint8_t minTrain, maxTrain;  // trAtk + trDef + trSpe, capped at 255\n"
       "  uint8_t minWins;             // battles won as the live Digimon\n"
-      "};\n")
+      "  uint8_t region;              // version it applies in, EVO_ANY_REGION = all\n"
+      "};\n"
+      "#define EVO_ANY_REGION 255\n")
     w("#define EVO_COUNT %d\n" % len(D.EVOLUTIONS))
     w("static const DigiEvo EVO_TBL[EVO_COUNT] = {\n")
-    for f, t, a, b, c, d, wn in D.EVOLUTIONS:
-        w(f"  {{ {f}, {t}, {a}, {b}, {c}, {d}, {wn} }},  // {bn[f][3]} -> {bn[t][3]}\n")
+    vidx = {v[0]: i for i, v in enumerate(D.VERSIONS)}
+    for e in D.EVOLUTIONS:
+        f, t, a, b, c, d, wn = e[:7]
+        rg = vidx[e[7]] if len(e) > 7 and e[7] else 255
+        note = f"  [{e[7]} only]" if rg != 255 else ""
+        w(f"  {{ {f}, {t}, {a}, {b}, {c}, {d}, {wn}, {rg} }},  // {bn[f][3]} -> {bn[t][3]}{note}\n")
     w("};\n\n")
 
     w("// Which V-Pet version an egg comes from. A version owns a block of the dex\n"

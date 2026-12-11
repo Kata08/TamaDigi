@@ -145,20 +145,20 @@ static const Trainer TRAINERS_IMPERIAL[TRAINER_COUNT] = {
   { "IMPERIAL PM",  "CHAMPION",      T_LIGHT,    4, { {112,56},{114,62},{115,64},{116,66} } },
 };
 
-static const Trainer TRAINERS_RENAMON[TRAINER_COUNT] = {
+static const Trainer TRAINERS_VITAL_EX[TRAINER_COUNT] = {
   { "POKOMON",      "SHINJUKU",      T_NEUTRAL,  2, { {118,4},{118,5} } },
-  { "RENAMON",      "GUILMON SHED",  T_WIND,     2, { {119,8},{119,9} } },
-  { "RENAMON",      "HYPNOS TOWER",  T_WIND,     3, { {119,12},{119,13},{119,14} } },
-  { "YOUKOMON",     "DIGITAL FIELD", T_FIRE,     3, { {119,22},{120,26},{121,28} } },
-  { "ICEDEVIMON",   "ZHUQIAO LAIR",  T_WATER,    3, { {119,25},{121,29},{122,31} } },
-  { "KYUBIMON",     "DEVA TEMPLE",   T_FIRE,     3, { {119,28},{122,32},{120,34} } },
-  { "YOUKOMON",     "D-REAPER ZONE", T_FIRE,     3, { {119,31},{120,35},{121,37} } },
-  { "ICEDEVIMON",   "SOVEREIGN GATE", T_WATER,    3, { {119,34},{121,38},{122,40} } },
+  { "RENAMON",      "HYPNOS TOWER",  T_WIND,     2, { {136,8},{119,9} } },
+  { "FLAMON",       "DIGITAL FIELD", T_FIRE,     3, { {119,12},{136,13},{136,14} } },
+  { "YOUKOMON",     "DEVA TEMPLE",   T_FIRE,     3, { {119,22},{120,26},{121,28} } },
+  { "ICEDEVIMON",   "WARRIOR RUINS", T_WATER,    3, { {136,25},{121,29},{122,31} } },
+  { "LYNXMON",      "ROYAL CASTLE",  T_FIRE,     3, { {119,28},{122,32},{123,34} } },
+  { "AGNIMON",      "D-REAPER ZONE", T_FIRE,     3, { {136,31},{123,35},{138,37} } },
+  { "STARMON",      "SOVEREIGN GATE", T_LIGHT,    3, { {119,34},{138,38},{139,40} } },
   { "VIKARALAMON",  "ELITE",         T_EARTH,    3, { {120,44},{124,49},{125,51} } },
   { "TAOMON",       "ELITE",         T_LIGHT,    3, { {121,46},{125,51},{126,53} } },
   { "DOUMON",       "ELITE",         T_DARK,     3, { {122,48},{126,53},{127,55} } },
-  { "CATURAMON",    "ELITE",         T_EARTH,    3, { {120,50},{127,55},{128,57} } },
-  { "SAKUYAMON X",  "CHAMPION",      T_LIGHT,    5, { {124,56},{130,62},{131,64},{132,66},{133,68} } },
+  { "CATURAMON",    "ELITE",         T_EARTH,    3, { {123,50},{127,55},{128,57} } },
+  { "ANC MERMAIMON", "CHAMPION",      T_WATER,    5, { {124,56},{130,62},{133,64},{149,66},{163,68} } },
 };
 
 #define GYM_REGIONS 8
@@ -170,7 +170,7 @@ static const TrainerSet TRAINER_SETS[GYM_REGIONS] = {
   { TRAINERS_VER5, "VER.5" },
   { TRAINERS_ADVENTURE, "ADVENTURE" },
   { TRAINERS_IMPERIAL, "IMPERIAL" },
-  { TRAINERS_RENAMON, "RENAMON" },
+  { TRAINERS_VITAL_EX, "VITAL EX" },
 };
 
 // Hard mode reruns the same ladder with perfect IVs and a smarter AI.
