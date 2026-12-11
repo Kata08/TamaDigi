@@ -40,7 +40,7 @@ Alle Bilder stammen direkt aus dem Emulator (`bash tools/make_screens.sh`) und z
 | Wachstum | Entwicklung nach Level, alle Werte ≥ 40 | **Digitation** nach Alter; die *Pflege* wählt den Zweig |
 | Stufen | Basis → Phase 1 → Phase 2 | **Digi-Ei → Baby I → Baby II → Rookie → Champion → Ultra → Mega** |
 | Typen | 18 Pokémon-Typen | **9 Elemente** + **Attribut-Dreieck** Impfstoff > Virus > Daten > Impfstoff |
-| Regionen | Kanto, Johto … | **V-Pet-Versionen**: Ver.1 bis Ver.5, dazu **Adventure** |
+| Regionen | Kanto, Johto … | **V-Pet-Versionen**: Ver.1 bis Ver.5, dazu **Adventure** und **Imperial** |
 | Fangen | Pokébälle | **Scan-Chips** (Scan, Super, Hyper, Meister) |
 | Heilen/Training | Tränke, Protein … | **Heil-Disks** (S/M/L), Allheil-Disk, Angriffs-/Verteidigungs-/Tempo-Chip |
 | Futter | Beeren, Süßigkeit | **Fleisch, Fisch, Pilz** (jedes Digimon hat ein Lieblingsessen), **Protein** |
@@ -86,9 +86,10 @@ Greymon, Devimon und Airdramon werden mit 5 Siegen zu **MetalGreymon**, Tyrannom
 | **Ver.4** | Yuramon | 17 | Darkdramon, BloomLordmon, Gankoomon |
 | **Ver.5** | Zurumon | 17 | Machinedramon, Raidenmon, Gaioumon |
 | **Adventure** | YukimiBotamon | 16 | **Magnadramon**, Vikemon, Rosemon |
-| **ALL** | eins der sechs | gemischt | |
+| **Imperial** | Chicomon oder Leafmon | 13 | Imperialdramon Dragon / Fighter / **Paladin Mode** |
+| **ALL** | eins der sieben | gemischt | |
 
-Zusammen sind das **103 Digimon**, jedes mit eigener farbiger Grafik. Die Bäume von Ver.1–5 folgen den V-Pets bzw. *Digimon Color*. Die Bedingungen der Zweige sind an das Stundentempo dieses Spiels angepasst. Alles steht in einer Datei: [`tools/digimon_data.py`](tools/digimon_data.py).
+Zusammen sind das **116 Digimon**, jedes mit eigener farbiger Grafik. Die Bäume von Ver.1–5 folgen den V-Pets bzw. *Digimon Color*. Die Bedingungen der Zweige sind an das Stundentempo dieses Spiels angepasst. Alles steht in einer Datei: [`tools/digimon_data.py`](tools/digimon_data.py).
 
 **Adventure** bringt die Partner aus dem Anime, die auf keinem V-Pet von 1997 waren. Ihre Grafiken stammen vom *Digimon Pendulum Color* und haben nur zwei Bilder; Fressen, Jubeln und Co. werden daraus abgeleitet. Nyaromon wird bei 0–2 Pflegefehlern zu **Salamon**, sonst zu **Gomamon**:
 
@@ -98,6 +99,14 @@ Zusammen sind das **103 Digimon**, jedes mit eigener farbiger Grafik. Die Bäume
 | **Salamon, 3–5 Pflegefehler** | Togemon | Ikkakumon |
 | **Gomamon, 0–2 Pflegefehler** | Ikkakumon | Togemon |
 | **Gomamon, 3–5 Pflegefehler** | Wizardmon | Gekomon |
+
+**Imperial** ist die Linie von Imperialdramon aus *Digimon Adventure 02*, mit den Grafiken des *Vital Bracelet BE* (BEM#0128). Es gibt zwei Digi-Eier: **Chicomon** wird über Chibimon zu **V-mon** und dann **XV-mon**, **Leafmon** über Minomon zu **Wormmon** und dann **Stingmon**. Mit 5 Siegen wird jeder Champion bei 0–2 Pflegefehlern zu **Paildramon**, sonst zu Dinobeemon. Mit 15 Siegen digitiert er weiter:
+
+| Ultra | Bedingung | Mega |
+|---|---|---|
+| **Paildramon** | 0 Pflegefehler, Training ≥ 80 | **Imperialdramon Paladin Mode** |
+| **Paildramon** | 0–2 Pflegefehler, Training ≥ 40 | Imperialdramon Fighter Mode |
+| Paildramon / Dinobeemon | sonst | Imperialdramon Dragon Mode |
 | **mehr** | Gekomon | Gekomon |
 
 Gatomon und Wizardmon werden zu **Angewomon** und weiter zu **Magnadramon**, Ikkakumon über **Zudomon** zu **Vikemon**, Togemon über **Lillymon** zu **Rosemon**. Gekomon wird zu ShogunGekomon und bleibt es.
@@ -125,7 +134,7 @@ Gatomon und Wizardmon werden zu **Angewomon** und weiter zu **Magnadramon**, Ikk
 
 1. **https://joop0810.github.io/TamaDigi/web/** in **Chrome oder Edge** öffnen (Firefox und Safari können kein Web Serial).
 2. Board per USB-C anstecken, **Install firmware** klicken und den Port wählen.
-3. Weiter unten die **Versions-Packs** (Sprites) auf die SD-Karte senden: Ver.1–Ver.5 und Adventure, einzeln oder alle.
+3. Weiter unten die **Versions-Packs** (Sprites) auf die SD-Karte senden: Ver.1–Ver.5, Adventure und Imperial, einzeln oder alle.
 4. Fertig. Sprache am Gerät: Namen antippen → SETTINGS → Sprachzeile antippen (bis „DE“).
 
 **Eigener Fork:** Repo forken, in `web/editions.json`, `web/index.html` und `web/installer.js` `joop0810` durch deinen GitHub-Namen ersetzen, unter **Settings → Pages → Source** „GitHub Actions“ wählen und auf `main` pushen. Der Workflow kompiliert die Firmware in der Cloud und veröffentlicht deinen eigenen Installer.

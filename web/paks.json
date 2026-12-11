@@ -3,54 +3,68 @@
   "regions": {
     "ver1": {
       "index": 0,
-      "bytes": 1878200,
-      "crc32": "3fdb564b",
+      "bytes": 1894723,
+      "crc32": "66bc2299",
       "sprites": 35,
       "equivalent": [
-        "bc98d9a1"
+        "bc98d9a1",
+        "3fdb564b"
       ]
     },
     "ver2": {
       "index": 1,
-      "bytes": 1882808,
-      "crc32": "b911ea6e",
+      "bytes": 1899331,
+      "crc32": "0c116bc8",
       "sprites": 35,
       "equivalent": [
-        "7e277888"
+        "7e277888",
+        "b911ea6e"
       ]
     },
     "ver3": {
       "index": 2,
-      "bytes": 2123202,
-      "crc32": "eb063f84",
+      "bytes": 2139725,
+      "crc32": "a317513c",
       "sprites": 39,
       "equivalent": [
-        "f8268ffc"
+        "f8268ffc",
+        "eb063f84"
       ]
     },
     "ver4": {
       "index": 3,
-      "bytes": 1976102,
-      "crc32": "f9fe29ac",
+      "bytes": 1992625,
+      "crc32": "0afbf2f3",
       "sprites": 35,
       "equivalent": [
-        "95a4f1cd"
+        "95a4f1cd",
+        "f9fe29ac"
       ]
     },
     "ver5": {
       "index": 4,
-      "bytes": 1932638,
-      "crc32": "675eacd3",
+      "bytes": 1949161,
+      "crc32": "a9e25522",
       "sprites": 35,
       "equivalent": [
-        "0ef33ef6"
+        "0ef33ef6",
+        "675eacd3"
       ]
     },
     "adventure": {
       "index": 5,
-      "bytes": 1800941,
-      "crc32": "bd4e124e",
-      "sprites": 33
+      "bytes": 1817464,
+      "crc32": "e01f20c1",
+      "sprites": 33,
+      "equivalent": [
+        "bd4e124e"
+      ]
+    },
+    "imperial": {
+      "index": 6,
+      "bytes": 2324621,
+      "crc32": "afe31855",
+      "sprites": 27
     }
   }
 }

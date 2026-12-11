@@ -44,7 +44,14 @@ clock (`STAGE_ENTRY`) decides WHEN; the rules decide INTO WHAT. Care mistakes an
 wins reset at every digivolution. `wins` lives in the pet checkpoint's former
 padding byte, so the record layout did not change.
 
-**The Adventure version is the one tree written by hand.** Its partners were on
+**The Imperial version (104-116) is also written by hand**, with Vital Bracelet
+BE sprites committed as whole sheets in `tools/sprites_vb/` and cut by
+`vb_frames()`. They are full-resolution art, so they pack at x1, not x2, and
+carry real walk frames. It is the one version with TWO starters (Chicomon,
+Leafmon), so its egg goes through the starter picker; `imperial_test` pins the
+tree, including the three Imperialdramon modes chosen by care at the Mega.
+
+**The Adventure version was the first tree written by hand.** Its partners were on
 no 1997 V-Pet, so their sprites are Digimon Pendulum COLOR ones, committed in
 `tools/sprites_penc/` (the only sprites that ARE committed loose, because there
 is no sheet to re-download them from). Each has two frames; `two_frame_set()` in

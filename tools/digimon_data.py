@@ -106,6 +106,10 @@ V1, V2, V3, V4, V5 = 'VER.1', 'VER.2', 'VER.3', 'VER.4', 'VER.5'
 # The Adventure partners, which no 1997 V-Pet had. Their sprites are the
 # Digimon Pendulum COLOR ones (tools/sprites_penc/, two frames each).
 V6 = 'ADVENTURE'
+# The Imperialdramon line (Digimon Adventure 02), with two eggs: Chicomon
+# raises a V-mon, Leafmon a Wormmon. Their sprites are the Vital Bracelet BE
+# ones (BEM#0128, tools/sprites_vb/), full-resolution art packed at x1.
+V7 = 'IMPERIAL'
 
 ROSTER = [
     # ---------------- Ver.1 --------------------------------------------------
@@ -217,6 +221,20 @@ ROSTER = [
     (101, V6, 'Holydramon',           'MAGNADRAMON',   5, 'VACCINE', 'light',    'spec', ['FIRE TORNADO', 'HOLY FLAME']),
     (102, V6, 'Vikemon',              'VIKEMON',       5, 'VACCINE', 'water',    'phys', ['ARCTIC BLIZZ', 'MJOLLNIR']),
     (103, V6, 'Rosemon',              'ROSEMON',       5, 'DATA',    'plant',    'spec', ['THORN WHIP', 'FORBIDN TEMP']),
+    # ---------------- Imperialdramon -----------------------------------------
+    (104, V7, 'Chicomon',             'CHICOMON',      0, 'FREE',    'neutral',  'bal',  []),
+    (105, V7, 'Leafmon',              'LEAFMON',       0, 'FREE',    'neutral',  'bal',  []),
+    (106, V7, 'Chibimon',             'CHIBIMON',      1, 'FREE',    'neutral',  'bal',  []),
+    (107, V7, 'Minomon',              'MINOMON',       1, 'FREE',    'neutral',  'bal',  []),
+    (108, V7, 'V-mon',                'VEEMON',        2, 'FREE',    'neutral',  'phys', ['VEE HEADBUTT', 'BOOM PUNCH']),
+    (109, V7, 'Wormmon',              'WORMMON',       2, 'FREE',    'plant',    'spec', ['SILK THREAD', 'STICKY NET']),
+    (110, V7, 'XV-mon',               'EXVEEMON',      3, 'FREE',    'light',    'phys', ['CRITICAL STR', 'VEE LASER']),
+    (111, V7, 'Stingmon',             'STINGMON',      3, 'FREE',    'plant',    'fast', ['MOON SHOOTER', 'SPIKING STR']),
+    (112, V7, 'Paildramon',           'PAILDRAMON',    4, 'FREE',    'fire',     'phys', ['ESPADA BLADE', 'DESPERADO BL']),
+    (113, V7, 'Dinobeemon',           'DINOBEEMON',    4, 'FREE',    'plant',    'fast', ['DUAL NEEDLE', 'HELL MASQUE']),
+    (114, V7, 'Imperialdramon Dragon Mode',  'IMPERIAL DM', 5, 'FREE', 'fire',  'tank', ['MEGA CRUSHER', 'POSITRON LSR']),
+    (115, V7, 'Imperialdramon Fighter Mode', 'IMPERIAL FM', 5, 'FREE', 'light', 'phys', ['SPLENDOR BLD', 'GIGA DEATH']),
+    (116, V7, 'Imperialdramon Paladin Mode', 'IMPERIAL PM', 5, 'FREE', 'light', 'spec', ['OMEGA BLADE', 'TRANSCEND SW']),
 ]
 
 # Element overrides for the background biome (frosty ones live in the snow).
@@ -230,6 +248,7 @@ VERSIONS = [
     (V4, 54, 70, [54]),
     (V5, 71, 87, [71]),
     (V6, 88, 103, [88]),
+    (V7, 104, 116, [104, 105]),
 ]
 
 # ---------------------------------------------------------------------------
@@ -304,6 +323,19 @@ EVOLUTIONS = (
     + [_up(92, 97, ULT_WINS), _up(95, 97, ULT_WINS),
        _up(93, 98, ULT_WINS), _up(94, 99, ULT_WINS), _up(96, 100, ULT_WINS),
        _up(97, 101, MEGA_WINS), _up(98, 102, MEGA_WINS), _up(99, 103, MEGA_WINS)]
+    # Imperialdramon: two eggs, two partners, one destination. Each line has
+    # a single Champion, so care decides at the Ultimate (a well-kept one
+    # becomes Paildramon, the rest Dinobeemon) and at the Mega: a perfect,
+    # well-trained Paildramon becomes Paladin Mode, a good one Fighter Mode,
+    # anything else -- and every Dinobeemon -- Dragon Mode.
+    + [_up(104, 106, 0), _up(105, 107, 0),
+       _up(106, 108, 0), _up(107, 109, 0),
+       _up(108, 110, 0), _up(109, 111, 0),
+       (110, 112, 0, 2, 0, NB, ULT_WINS), _up(110, 113, ULT_WINS),
+       (111, 112, 0, 2, 0, NB, ULT_WINS), _up(111, 113, ULT_WINS),
+       (112, 116, 0, 0, 80, NB, MEGA_WINS),
+       (112, 115, 0, 2, 40, NB, MEGA_WINS),
+       _up(112, 114, MEGA_WINS), _up(113, 114, MEGA_WINS)]
 )
 
 # ---------------------------------------------------------------------------
@@ -510,6 +542,24 @@ MOVES = [
     A('MJOLLNIR',     'electric', MC_PHYS, 135, 90, disp='MJOLLNIR THUNDER'),
     A('THORN WHIP',   'plant',   MC_PHYS, 115),
     A('FORBIDN TEMP', 'dark',    MC_SPEC, 135, 90, ail=AIL_CONFUSE, ach=20, disp='FORBIDDEN TEMPTATION'),
+    # --- Imperialdramon (also above Struggle, for the same reason) ----------
+    A('VEE HEADBUTT', 'neutral', MC_PHYS, 45),
+    A('BOOM PUNCH',   'neutral', MC_PHYS, 55, disp='BOOM BOOM PUNCH'),
+    A('SILK THREAD',  'plant',   MC_STATUS, 0, 95, EF_STAGE, 0, ST_SPE, -1, TG_FOE),
+    A('STICKY NET',   'plant',   MC_SPEC, 50, ail=AIL_PARA, ach=20),
+    A('CRITICAL STR', 'neutral', MC_PHYS, 75, disp='CRITICAL STRIKE'),
+    A('VEE LASER',    'light',   MC_SPEC, 90),
+    A('MOON SHOOTER', 'plant',   MC_SPEC, 70),
+    A('SPIKING STR',  'plant',   MC_PHYS, 90, eff=EF_PRIORITY, param=1, disp='SPIKING STRIKE'),
+    A('ESPADA BLADE', 'neutral', MC_PHYS, 95),
+    A('DESPERADO BL', 'fire',    MC_SPEC, 115, 90, disp='DESPERADO BLASTER'),
+    A('DUAL NEEDLE',  'plant',   MC_PHYS, 95, ail=AIL_POISON, ach=20),
+    A('HELL MASQUE',  'dark',    MC_SPEC, 115, 90, disp='HELL MASQUERADE'),
+    A('MEGA CRUSHER', 'fire',    MC_PHYS, 115),
+    A('POSITRON LSR', 'light',   MC_SPEC, 135, 90, eff=EF_RECHARGE, disp='POSITRON LASER'),
+    A('SPLENDOR BLD', 'light',   MC_PHYS, 115, disp='SPLENDOR BLADE'),
+    A('OMEGA BLADE',  'light',   MC_PHYS, 125),
+    A('TRANSCEND SW', 'light',   MC_SPEC, 140, 90, disp='TRANSCENDENT SWORD'),
     # --- fallback, never learned: used when a slot list comes back empty ------
     A('STRUGGLE',     'neutral', MC_PHYS, 50, 0, EF_RECOIL, 4),
 ]
@@ -565,6 +615,8 @@ AREAS = {
          'DEVIL PEAK', 'TRIPLE CAVE', 'METAL CITY', 'MACHINE CORE'],
     V6: ['FILE ISLAND', 'GEKO CASTLE', 'DIGI SEA', 'SERVER CONT',
          'HIGHTON VIEW', 'DARK OCEAN', 'MYOTIS CASTLE', 'GENNAI HOUSE'],
+    V7: ['ODAIBA', 'DIGIMON KAISER', 'DIGI-EGG RUINS', 'CONTROL SPIRE',
+         'KAISER BASE', 'DARK TOWER', 'BLACK GEAR', 'DIGITAL WORLD'],
 }
 
 
@@ -586,13 +638,15 @@ def _ladder(ver):
     out = [(nm(b2[0]), el(b2[0]), first),
            (nm(rk[0]), el(rk[0]), [(rk[1], 8), (rk[0], 9)]),
            (nm(rk[1]), el(rk[1]), [(rk[0], 12), (rk[1], 13), (rk[1], 14)])]
-    strong = ch[:-1]                       # the fail form is not a boss
+    # the fail form is not a boss; a version with only its two partners'
+    # Champions (Imperialdramon) has no fail form to drop
+    strong = ch[:-1] if len(ch) > 2 else ch
     for i in range(5):
         a, b = strong[i % len(strong)], strong[(i + 1) % len(strong)]
         out.append((nm(b), el(b), [(rk[i % 2], 22 + 3 * i), (a, 26 + 3 * i), (b, 28 + 3 * i)]))
     for i in range(4):
         u, u2 = ul[i % len(ul)], ul[(i + 1) % len(ul)]
-        out.append((nm(u2), el(u2), [(strong[i], 44 + 2 * i), (u, 49 + 2 * i), (u2, 51 + 2 * i)]))
+        out.append((nm(u2), el(u2), [(strong[i % len(strong)], 44 + 2 * i), (u, 49 + 2 * i), (u2, 51 + 2 * i)]))
     out.append((nm(mg[-1]), el(mg[-1]),
                 [(ul[0], 56)] + [(m, 62 + 2 * k) for k, m in enumerate(mg)]))
     return out

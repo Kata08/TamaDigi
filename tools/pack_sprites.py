@@ -21,6 +21,13 @@ SOURCE ART
   tools/sprites_penc/<Name>.png: two frames each, idle 1 and idle 2, which
   actions() stretches into the full set by moving and mirroring them.
 
+  The Imperialdramon version's Digimon come from the Vital Bracelet BE
+  (BEM#0128 Imperialdramon), as ripped on spriters-resource.com, committed
+  in tools/sprites_vb/<Name>.png exactly as downloaded: a 3x4 grid of 64x56
+  cells on chroma green, magenta gutters, the card art on the right. Those are
+  full-resolution art, not a dot grid, so they are packed at x1 (see
+  vb_frames()); the panel's zoom then lands them at the same height as the rest.
+
   Your own art wins: drop a sheet or a single frame into
   tools/sprites_src/extra/<name>.png (lower case display name, e.g.
   poyomon.png) -- any integer scale of a 16x16 dot grid.
@@ -54,6 +61,7 @@ import digimon_data as D
 SRC = os.path.join(HERE, 'sprites_src', 'dmc')
 EXTRA = os.path.join(HERE, 'sprites_src', 'extra')
 PENC = os.path.join(HERE, 'sprites_penc')        # committed: Pendulum COLOR sheets
+VB = os.path.join(HERE, 'sprites_vb')            # committed: Vital Bracelet BE sheets
 OUT = os.path.join(HERE, 'sdcard', 'mons')
 RAW = 'https://raw.githubusercontent.com/furudbat/wayland-vpets/main/'
 UP = 2
@@ -62,6 +70,7 @@ VARIANT_HUE = 0.42      # how far the colour variant turns the hue wheel
 
 F_IDLE1, F_IDLE2, F_ANGRY, F_DOWN, F_HAPPY, F_EAT1, F_SLEEP, F_REFUSE, F_SAD, \
     F_LOSE1, F_EAT2, F_LOSE2, F_ATTACK = range(13)
+F_WALK1, F_WALK2 = 13, 14       # only the Vital Bracelet sheets have real walk frames
 
 
 def curl(url, dst):
@@ -94,6 +103,9 @@ def source_for(num, cols):
     if os.path.exists(extra):
         im = Image.open(extra)
         return extra, max(1, round(im.width / im.height))
+    vb = os.path.join(VB, stem + '.png')
+    if os.path.exists(vb):
+        return vb, -1                       # -1: the Vital Bracelet grid, see vb_frames()
     penc = os.path.join(PENC, stem + '.png')
     if os.path.exists(penc):
         im = Image.open(penc)
@@ -151,15 +163,59 @@ def frames_of(path, ncols):
     return frames
 
 
+VB_CELL_X = (1, 66, 131, 196)
+VB_CELL_Y = (1, 58, 115)
+VB_CW, VB_CH = 64, 56
+VB_KEY = ((0, 255, 0), (255, 0, 255))
+
+
+def vb_cell(px, i):
+    """Cell i of a Vital Bracelet BE sheet (row-major, 0..11) as {(x, y): rgb},
+    or {} when the cell is a gutter (Baby sheets fill only five of them)."""
+    x0, y0 = VB_CELL_X[i % 4], VB_CELL_Y[i // 4]
+    cells, green = {}, 0
+    for y in range(VB_CH):
+        for x in range(VB_CW):
+            c = px[x0 + x, y0 + y][:3]
+            if c == VB_KEY[0]:
+                green += 1
+            elif c != VB_KEY[1]:
+                cells[(x, y)] = c
+    return cells if green else {}
+
+
+def vb_frames(path):
+    """The V-Pet frame list (F_* order, plus walk) from a Vital Bracelet sheet.
+
+    The BE cell order is: 0-1 idle, 2-3 walk, 4-5 run, 6-7 training,
+    8 happy, 9 sleep, 10 attack, 11 hurt. A Baby sheet has only 0, 1, 2, 8 and 9.
+    Missing poses are left None and actions() falls back to idle."""
+    px = Image.open(path).convert('RGB').load()
+    c = [vb_cell(px, i) for i in range(12)]
+    have = lambda i: c[i] or None
+    out = [None] * (F_WALK2 + 1)
+    out[F_IDLE1], out[F_IDLE2] = c[0], c[1] or c[0]
+    out[F_HAPPY] = have(8)
+    out[F_SLEEP] = out[F_DOWN] = have(9)
+    out[F_ANGRY] = have(11) or have(10) or have(2)
+    out[F_ATTACK] = have(10) or have(7) or have(2)
+    out[F_SAD] = out[F_LOSE1] = out[F_LOSE2] = have(11)
+    out[F_WALK1], out[F_WALK2] = have(2) or c[0], have(3) or out[F_IDLE2]
+    return out
+
+
 def normalise(frames):
     """One canvas for every frame: the union bounding box, plus a margin for
     the rim, the hop and the lunge."""
-    pts = [p for f in frames for p in f]
+    pts = [p for f in frames if f for p in f]
     x0, x1 = min(p[0] for p in pts), max(p[0] for p in pts)
     y0, y1 = min(p[1] for p in pts), max(p[1] for p in pts)
     W, H = x1 - x0 + 1, y1 - y0 + 1
     out = []
     for f in frames:
+        if f is None:
+            out.append(None)
+            continue
         grid = [[None] * W for _ in range(H)]
         for (x, y), c in f.items():
             grid[y - y0][x - x0] = c
@@ -167,8 +223,12 @@ def normalise(frames):
     return out
 
 
-def upscale_rim(grid, pad=3):
-    """x2, with a 1-px pale rim around the silhouette and room to move."""
+def upscale_rim(grid, pad=3, up=UP):
+    """x2 (x1 for full-resolution art), with a 1-px pale rim around the
+    silhouette and room to move."""
+    if grid is None:
+        return None
+    UP = up
     H, W = len(grid), len(grid[0])
     BW, BH = W * UP + 2 * pad * UP, H * UP + 2 * pad * UP
     big = [[None] * BW for _ in range(BH)]
@@ -244,10 +304,20 @@ def actions(fr):
     happy, eat1, eat2 = get(F_HAPPY), get(F_EAT1), get(F_EAT2, F_EAT1)
     sleep, angry, lose = get(F_SLEEP, F_DOWN), get(F_ANGRY), get(F_LOSE1, F_ANGRY)
     attack, refuse, sad = get(F_ATTACK, F_ANGRY), get(F_REFUSE), get(F_SAD)
+    if len(fr) > F_WALK2:                   # Vital Bracelet: derive what the sheet lacks
+        if fr[F_EAT2] is None:
+            eat2 = shift(eat1, 0, 1)
+        if fr[F_REFUSE] is None:
+            refuse = mirror(idle1)
+        if fr[F_SAD] is None:
+            sad = shift(idle2, 0, 1)
+        if fr[F_HAPPY] is None:
+            happy = shift(idle2, 0, -2)
+    walk1, walk2 = (get(F_WALK1), get(F_WALK2)) if len(fr) > F_WALK2 else (idle1, idle2)
     return [
         (0, [idle1, idle2], [500, 500]),                                  # Idle
-        (1, [idle1, idle2], [260, 260]),                                  # WalkL
-        (2, [mirror(idle1), mirror(idle2)], [260, 260]),                  # WalkR
+        (1, [walk1, walk2], [260, 260]),                                  # WalkL
+        (2, [mirror(walk1), mirror(walk2)], [260, 260]),                  # WalkR
         (3, [sleep, sleep], [900, 900]),                                  # Sleep
         (4, [eat1, eat2, eat1, eat2], [200, 200, 200, 200]),              # Eat
         (5, [shift(lose, -2, 0), shift(lose, 2, 0), angry], [90, 90, 220]),  # Hurt
@@ -318,9 +388,14 @@ def main():
                 if os.path.exists(stale):
                     os.remove(stale)
             continue
-        frames = [f for f in frames_of(path, ncols)]
-        grids = normalise([f if f else frames[0] for f in frames])
-        big = [upscale_rim(g) for g in grids]
+        if ncols == -1:
+            grids = normalise(vb_frames(path))
+            big = [upscale_rim(g, up=1) for g in grids]
+            ncols = sum(1 for g in grids if g)
+        else:
+            frames = [f for f in frames_of(path, ncols)]
+            grids = normalise([f if f else frames[0] for f in frames])
+            big = [upscale_rim(g) for g in grids]
         acts = actions(big)
         write_tpk2(os.path.join(OUT, f'p{num:03d}.bin'), acts)
         write_tpk2(os.path.join(OUT, f'ps{num:03d}.bin'), acts, hue_shift)

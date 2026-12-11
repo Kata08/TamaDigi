@@ -44,6 +44,10 @@ DIGIMON = {
     'GATOMON': '迪路兽', 'IKKAKUMON': '海狮兽', 'TOGEMON': '仙人掌兽', 'WIZARDMON': '巫师兽',
     'GEKOMON': '青蛙兽', 'ANGEWOMON': '天女兽', 'ZUDOMON': '祖顿兽', 'LILLYMON': '花仙兽',
     'SHOGUNGEKOMON': '蛙王兽', 'MAGNADRAMON': '圣龙兽', 'VIKEMON': '维京兽', 'ROSEMON': '玫瑰兽',
+    'CHICOMON': '奇奇兽', 'LEAFMON': '叶叶兽', 'CHIBIMON': '小小兽', 'MINOMON': '蓑衣兽',
+    'VEEMON': '小V兽', 'WORMMON': '芋虫兽', 'EXVEEMON': 'XV兽', 'STINGMON': '毒蜂兽',
+    'PAILDRAMON': '神鹰龙兽', 'DINOBEEMON': '恐龙蜂兽', 'IMPERIAL DM': '帝皇龙甲兽 龙',
+    'IMPERIAL FM': '帝皇龙甲兽 斗士', 'IMPERIAL PM': '帝皇龙甲兽 圣骑士',
 }
 
 # Attacks, by their internal name (MOVES[i][0] in digimon_data.py).
@@ -93,6 +97,11 @@ MOVES = {
     'FLOWER CANON': '花之炮', 'TOAD SONG': '蛙之歌', 'MUSICAL FIST': '音乐之拳', 'FIRE TORNADO': '火焰龙卷',
     'HOLY FLAME': '神圣火焰', 'ARCTIC BLIZZ': '北极暴风雪', 'MJOLLNIR': '雷神之锤', 'THORN WHIP': '荆棘鞭',
     'FORBIDN TEMP': '禁断的诱惑',
+    'VEE HEADBUTT': 'V头槌', 'BOOM PUNCH': '连环拳', 'SILK THREAD': '丝线', 'STICKY NET': '粘网',
+    'CRITICAL STR': '致命一击', 'VEE LASER': 'V激光', 'MOON SHOOTER': '月光射击', 'SPIKING STR': '尖刺突击',
+    'ESPADA BLADE': '双剑', 'DESPERADO BL': '亡命冲击波', 'DUAL NEEDLE': '双针', 'HELL MASQUE': '地狱假面',
+    'MEGA CRUSHER': '巨型粉碎', 'POSITRON LSR': '正电子激光', 'SPLENDOR BLD': '光辉之刃',
+    'OMEGA BLADE': '终极之刃', 'TRANSCEND SW': '超越之剑',
 }
 
 ITEMS = {
@@ -125,6 +134,9 @@ AREAS = {
     'FILE ISLAND': '文件岛', 'GEKO CASTLE': '青蛙城', 'DIGI SEA': '数码海', 'SERVER CONT': '服务器大陆',
     'HIGHTON VIEW': '高地瞭望台', 'DARK OCEAN': '黑暗之海', 'MYOTIS CASTLE': '吸血魔城',
     'GENNAI HOUSE': '源治之家',
+    'ODAIBA': '台场', 'DIGIMON KAISER': '数码兽凯撒', 'DIGI-EGG RUINS': '数码蛋遗迹',
+    'CONTROL SPIRE': '控制塔', 'KAISER BASE': '凯撒基地', 'DARK TOWER': '黑暗之塔',
+    'BLACK GEAR': '黑色齿轮', 'DIGITAL WORLD': '数码世界',
 }
 
 AVATARS = {
@@ -134,7 +146,7 @@ AVATARS = {
 
 # Region labels: the versions stay "VER.1".."VER.5"; the catch-all and the
 # Adventure version are translated.
-MISC = {'ALL': '全部', 'ADVENTURE': '冒险'}
+MISC = {'ALL': '全部', 'ADVENTURE': '冒险', 'IMPERIAL': '帝皇'}
 
 # English display string -> Chinese, for L(). Moves are not in here: they have
 # their own per-language table (move_names.h).
