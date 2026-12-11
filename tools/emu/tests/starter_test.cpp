@@ -34,7 +34,7 @@ int main(){
 
   // --- each version's Baby I, pinned. Imperialdramon is the one version with
   // two eggs (Chicomon for V-mon, Leafmon for Wormmon), so it gets the picker.
-  const int16_t want[][2] = { {1,0}, {18,0}, {35,0}, {54,0}, {71,0}, {88,0}, {104,105} };
+  const int16_t want[][2] = { {1,0}, {18,0}, {35,0}, {54,0}, {71,0}, {88,0}, {104,105}, {117,0} };
   static_assert(sizeof(want) / sizeof(want[0]) == REGION_COUNT - 1, "a row per version");
   uint8_t starters = 0;
   for (uint8_t r = 0; r < REGION_COUNT - 1; r++) {

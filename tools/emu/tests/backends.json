@@ -20,6 +20,7 @@
     "palette_test",
     "persist_test",
     "region_test",
+    "renamon_test",
     "retire_test",
     "revive_test",
     "reward_test",

@@ -3,68 +3,83 @@
   "regions": {
     "ver1": {
       "index": 0,
-      "bytes": 1894723,
-      "crc32": "66bc2299",
+      "bytes": 1918260,
+      "crc32": "df88341c",
       "sprites": 35,
       "equivalent": [
         "bc98d9a1",
-        "3fdb564b"
+        "3fdb564b",
+        "66bc2299"
       ]
     },
     "ver2": {
       "index": 1,
-      "bytes": 1899331,
-      "crc32": "0c116bc8",
+      "bytes": 1922868,
+      "crc32": "1db7c96e",
       "sprites": 35,
       "equivalent": [
         "7e277888",
-        "b911ea6e"
+        "b911ea6e",
+        "0c116bc8"
       ]
     },
     "ver3": {
       "index": 2,
-      "bytes": 2139725,
-      "crc32": "a317513c",
+      "bytes": 2163262,
+      "crc32": "7f7ecccb",
       "sprites": 39,
       "equivalent": [
         "f8268ffc",
-        "eb063f84"
+        "eb063f84",
+        "a317513c"
       ]
     },
     "ver4": {
       "index": 3,
-      "bytes": 1992625,
-      "crc32": "0afbf2f3",
+      "bytes": 2016162,
+      "crc32": "8c5e53e0",
       "sprites": 35,
       "equivalent": [
         "95a4f1cd",
-        "f9fe29ac"
+        "f9fe29ac",
+        "0afbf2f3"
       ]
     },
     "ver5": {
       "index": 4,
-      "bytes": 1949161,
-      "crc32": "a9e25522",
+      "bytes": 1972698,
+      "crc32": "c1274fb3",
       "sprites": 35,
       "equivalent": [
         "0ef33ef6",
-        "675eacd3"
+        "675eacd3",
+        "a9e25522"
       ]
     },
     "adventure": {
       "index": 5,
-      "bytes": 1817464,
-      "crc32": "e01f20c1",
+      "bytes": 1841001,
+      "crc32": "9057bf90",
       "sprites": 33,
       "equivalent": [
-        "bd4e124e"
+        "bd4e124e",
+        "e01f20c1"
       ]
     },
     "imperial": {
       "index": 6,
-      "bytes": 2324621,
-      "crc32": "afe31855",
-      "sprites": 27
+      "bytes": 2348158,
+      "crc32": "759603b3",
+      "sprites": 27,
+      "equivalent": [
+        "afe31855"
+      ]
+    },
+    "renamon": {
+      "index": 7,
+      "bytes": 3443018,
+      "crc32": "9e0e39d8",
+      "sprites": 35
     }
   }
 }

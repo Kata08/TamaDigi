@@ -110,6 +110,9 @@ V6 = 'ADVENTURE'
 # raises a V-mon, Leafmon a Wormmon. Their sprites are the Vital Bracelet BE
 # ones (BEM#0128, tools/sprites_vb/), full-resolution art packed at x1.
 V7 = 'IMPERIAL'
+# Renamon's tree from the Vital Bracelet Digital Monster Renamon EX Dim
+# (Digimon Tamers). Sprites: tools/sprites_vbdm/, two idle frames each.
+V8 = 'RENAMON'
 
 ROSTER = [
     # ---------------- Ver.1 --------------------------------------------------
@@ -235,6 +238,24 @@ ROSTER = [
     (114, V7, 'Imperialdramon Dragon Mode',  'IMPERIAL DM', 5, 'FREE', 'fire',  'tank', ['MEGA CRUSHER', 'POSITRON LSR']),
     (115, V7, 'Imperialdramon Fighter Mode', 'IMPERIAL FM', 5, 'FREE', 'light', 'phys', ['SPLENDOR BLD', 'GIGA DEATH']),
     (116, V7, 'Imperialdramon Paladin Mode', 'IMPERIAL PM', 5, 'FREE', 'light', 'spec', ['OMEGA BLADE', 'TRANSCEND SW']),
+    # ---------------- Renamon -------------------------------------------------
+    (117, V8, 'Relemon',              'RELEMON',       0, 'FREE',    'neutral',  'bal',  []),
+    (118, V8, 'Pokomon',              'POKOMON',       1, 'FREE',    'neutral',  'bal',  []),
+    (119, V8, 'Renamon',              'RENAMON',       2, 'DATA',    'wind',     'fast', ['POWER PAW', 'DIAMOND STRM']),
+    (120, V8, 'Kyubimon',             'KYUBIMON',      3, 'DATA',    'fire',     'spec', ['DRAGON WHEEL', 'FOX TAIL INF']),
+    (121, V8, 'Youkomon',             'YOUKOMON',      3, 'VIRUS',   'fire',     'spec', ['FOXFIRE', 'HELL WHEEL']),
+    (122, V8, 'Ice Devimon',          'ICEDEVIMON',    3, 'VIRUS',   'water',    'phys', ['FROZEN CLAW', 'ICE BLAST']),
+    (123, V8, 'Lynxmon',              'LYNXMON',       3, 'DATA',    'fire',     'weak', ['LYNX DANCE']),
+    (124, V8, 'Kumbhiramon',          'KUMBHIRAMON',   4, 'DATA',    'earth',    'fast', ['RAT BLADE', 'VAJRA STAFF']),
+    (125, V8, 'Vikaralamon',          'VIKARALAMON',   4, 'DATA',    'earth',    'tank', ['WILD RUSH', 'TUSK QUAKE']),
+    (126, V8, 'Taomon',               'TAOMON',        4, 'DATA',    'light',    'spec', ['TALISMAN', 'THOUSND SPL']),
+    (127, V8, 'Doumon',               'DOUMON',        4, 'VIRUS',   'dark',     'spec', ['DARK TALISMN', 'CURSE FLAME']),
+    (128, V8, 'Caturamon',            'CATURAMON',     4, 'DATA',    'earth',    'phys', ['SWORD DANCE', 'DEVA FANG']),
+    (129, V8, 'Indaramon',            'INDARAMON',     4, 'DATA',    'wind',     'fast', ['HORSE KICK', 'GALE RUSH']),
+    (130, V8, 'Sakuyamon',            'SAKUYAMON',     5, 'DATA',    'light',    'spec', ['SPIRIT STRK', 'AMETHYST WND']),
+    (131, V8, 'Kuzuhamon Miko Mode',  'KUZUHAMON MM',  5, 'VIRUS',   'dark',     'spec', ['DARK STAFF', 'KUZUHA FLAME']),
+    (132, V8, 'Parasimon',            'PARASIMON',     5, 'VIRUS',   'dark',     'tank', ['PARASITE', 'MIND CONTROL']),
+    (133, V8, 'Sakuyamon X',          'SAKUYAMON X',   5, 'DATA',    'light',    'phys', ['X SPIRIT', 'PURIFY RAY']),
 ]
 
 # Element overrides for the background biome (frosty ones live in the snow).
@@ -249,6 +270,7 @@ VERSIONS = [
     (V5, 71, 87, [71]),
     (V6, 88, 103, [88]),
     (V7, 104, 116, [104, 105]),
+    (V8, 117, 133, [117]),
 ]
 
 # ---------------------------------------------------------------------------
@@ -336,6 +358,25 @@ EVOLUTIONS = (
        (112, 116, 0, 0, 80, NB, MEGA_WINS),
        (112, 115, 0, 2, 40, NB, MEGA_WINS),
        _up(112, 114, MEGA_WINS), _up(113, 114, MEGA_WINS)]
+    # Renamon, after the Vital Bracelet's Renamon EX Dim. The best-kept
+    # Renamon becomes Kyubimon and the line runs Taomon, Sakuyamon; Youkomon
+    # and Ice Devimon lead to Doumon and Kuzuhamon, Lynxmon is the fail form.
+    # Kyubimon and Lynxmon share their Ultimates, as Youkomon and Ice Devimon
+    # do, and a perfect, well-trained Ultimate of the first line can reach
+    # Sakuyamon X instead.
+    + [_up(117, 118, 0), _up(118, 119, 0)]
+    + _rookie(119, 120, 121, 121, 122, 123)
+    + [(c, 126, 0, 2, 0, NB, ULT_WINS) for c in (120, 123)]
+    + [(c, 124, 3, 5, 0, NB, ULT_WINS) for c in (120, 123)]
+    + [_up(c, 128, ULT_WINS) for c in (120, 123)]
+    + [(c, 127, 0, 2, 0, NB, ULT_WINS) for c in (121, 122)]
+    + [(c, 125, 3, 5, 0, NB, ULT_WINS) for c in (121, 122)]
+    + [_up(c, 129, ULT_WINS) for c in (121, 122)]
+    + [(u, 133, 0, 0, 80, NB, MEGA_WINS) for u in (124, 126, 128)]
+    + [_up(126, 130, MEGA_WINS), _up(124, 130, MEGA_WINS), _up(128, 132, MEGA_WINS),
+       (127, 130, 0, 2, 40, NB, MEGA_WINS), _up(127, 131, MEGA_WINS),
+       (125, 131, 0, 2, 0, NB, MEGA_WINS), _up(125, 132, MEGA_WINS),
+       (129, 131, 0, 2, 0, NB, MEGA_WINS), _up(129, 132, MEGA_WINS)]
 )
 
 # ---------------------------------------------------------------------------
@@ -560,6 +601,35 @@ MOVES = [
     A('SPLENDOR BLD', 'light',   MC_PHYS, 115, disp='SPLENDOR BLADE'),
     A('OMEGA BLADE',  'light',   MC_PHYS, 125),
     A('TRANSCEND SW', 'light',   MC_SPEC, 140, 90, disp='TRANSCENDENT SWORD'),
+    # --- Renamon (also above Struggle) ---------------------------------------
+    A('POWER PAW',    'neutral', MC_PHYS, 45, eff=EF_PRIORITY, param=1),
+    A('DIAMOND STRM', 'wind',    MC_SPEC, 55, disp='DIAMOND STORM'),
+    A('DRAGON WHEEL', 'fire',    MC_SPEC, 75),
+    A('FOX TAIL INF', 'fire',    MC_SPEC, 90, ail=AIL_BURN, ach=20, disp='FOX TAIL INFERNO'),
+    A('FOXFIRE',      'fire',    MC_SPEC, 75),
+    A('HELL WHEEL',   'dark',    MC_SPEC, 90, ail=AIL_BURN, ach=20),
+    A('FROZEN CLAW',  'water',   MC_PHYS, 75, ail=AIL_FREEZE, ach=10),
+    A('LYNX DANCE',   'fire',    MC_PHYS, 55),
+    A('RAT BLADE',    'earth',   MC_PHYS, 95, eff=EF_PRIORITY, param=1),
+    A('VAJRA STAFF',  'earth',   MC_PHYS, 115, 90),
+    A('WILD RUSH',    'earth',   MC_PHYS, 95),
+    A('TUSK QUAKE',   'earth',   MC_PHYS, 115, 90),
+    A('TALISMAN',     'light',   MC_SPEC, 95, disp='TALISMAN OF LIGHT'),
+    A('THOUSND SPL',  'light',   MC_SPEC, 115, 90, disp='THOUSAND SPELLS'),
+    A('DARK TALISMN', 'dark',    MC_SPEC, 95, disp='DARK TALISMAN'),
+    A('CURSE FLAME',  'dark',    MC_SPEC, 115, 90, ail=AIL_BURN, ach=20),
+    A('SWORD DANCE',  'earth',   MC_PHYS, 95),
+    A('DEVA FANG',    'earth',   MC_PHYS, 115, 90),
+    A('HORSE KICK',   'wind',    MC_PHYS, 95),
+    A('GALE RUSH',    'wind',    MC_SPEC, 115, 90),
+    A('SPIRIT STRK',  'light',   MC_PHYS, 115, disp='SPIRIT STRIKE'),
+    A('AMETHYST WND', 'wind',    MC_SPEC, 135, 90, disp='AMETHYST WIND'),
+    A('DARK STAFF',   'dark',    MC_PHYS, 115),
+    A('KUZUHA FLAME', 'dark',    MC_SPEC, 135, 90, ail=AIL_BURN, ach=20),
+    A('PARASITE',     'dark',    MC_SPEC, 115, eff=EF_DRAIN, param=50),
+    A('MIND CONTROL', 'dark',    MC_SPEC, 130, 90, ail=AIL_CONFUSE, ach=30),
+    A('X SPIRIT',     'light',   MC_PHYS, 125),
+    A('PURIFY RAY',   'light',   MC_SPEC, 140, 90),
     # --- fallback, never learned: used when a slot list comes back empty ------
     A('STRUGGLE',     'neutral', MC_PHYS, 50, 0, EF_RECOIL, 4),
 ]
@@ -617,6 +687,8 @@ AREAS = {
          'HIGHTON VIEW', 'DARK OCEAN', 'MYOTIS CASTLE', 'GENNAI HOUSE'],
     V7: ['ODAIBA', 'DIGIMON KAISER', 'DIGI-EGG RUINS', 'CONTROL SPIRE',
          'KAISER BASE', 'DARK TOWER', 'BLACK GEAR', 'DIGITAL WORLD'],
+    V8: ['SHINJUKU', 'GUILMON SHED', 'HYPNOS TOWER', 'DIGITAL FIELD',
+         'ZHUQIAO LAIR', 'DEVA TEMPLE', 'D-REAPER ZONE', 'SOVEREIGN GATE'],
 }
 
 
@@ -627,6 +699,8 @@ def _ladder(ver):
     mons = [r for r in ROSTER if r[1] == ver]
     by = lambda st: [r[0] for r in mons if r[4] == st]
     b1, b2, rk, ch, ul, mg = (by(i) for i in range(6))
+    if len(rk) == 1:                       # Renamon: a single Rookie fills both slots
+        rk = rk * 2
     bn = {r[0]: r for r in ROSTER}
     el = lambda d: bn[d][6]
     nm = lambda d: bn[d][3]

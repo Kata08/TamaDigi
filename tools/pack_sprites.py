@@ -28,6 +28,11 @@ SOURCE ART
   full-resolution art, not a dot grid, so they are packed at x1 (see
   vb_frames()); the panel's zoom then lands them at the same height as the rest.
 
+  The Renamon version's Digimon are the Vital Bracelet Digital Monster ones
+  from the Renamon EX Dim (as shown on humulos.com), committed in
+  tools/sprites_vbdm/<Name>.png: the two idle frames side by side, packed at
+  x1 like the BE sheets and stretched into the full set like the Pendulum ones.
+
   Your own art wins: drop a sheet or a single frame into
   tools/sprites_src/extra/<name>.png (lower case display name, e.g.
   poyomon.png) -- any integer scale of a 16x16 dot grid.
@@ -62,6 +67,7 @@ SRC = os.path.join(HERE, 'sprites_src', 'dmc')
 EXTRA = os.path.join(HERE, 'sprites_src', 'extra')
 PENC = os.path.join(HERE, 'sprites_penc')        # committed: Pendulum COLOR sheets
 VB = os.path.join(HERE, 'sprites_vb')            # committed: Vital Bracelet BE sheets
+VBDM = os.path.join(HERE, 'sprites_vbdm')        # committed: Vital Bracelet DM idle pairs
 OUT = os.path.join(HERE, 'sdcard', 'mons')
 RAW = 'https://raw.githubusercontent.com/furudbat/wayland-vpets/main/'
 UP = 2
@@ -106,6 +112,9 @@ def source_for(num, cols):
     vb = os.path.join(VB, stem + '.png')
     if os.path.exists(vb):
         return vb, -1                       # -1: the Vital Bracelet grid, see vb_frames()
+    vbdm = os.path.join(VBDM, stem + '.png')
+    if os.path.exists(vbdm):
+        return vbdm, -2                     # -2: two full-resolution idle frames
     penc = os.path.join(PENC, stem + '.png')
     if os.path.exists(penc):
         im = Image.open(penc)
@@ -392,6 +401,10 @@ def main():
             grids = normalise(vb_frames(path))
             big = [upscale_rim(g, up=1) for g in grids]
             ncols = sum(1 for g in grids if g)
+        elif ncols == -2:
+            grids = normalise(frames_of(path, 2))
+            big = [upscale_rim(g, up=1) for g in grids]
+            ncols = 2
         else:
             frames = [f for f in frames_of(path, ncols)]
             grids = normalise([f if f else frames[0] for f in frames])

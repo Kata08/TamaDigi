@@ -48,6 +48,11 @@ DIGIMON = {
     'VEEMON': '小V兽', 'WORMMON': '芋虫兽', 'EXVEEMON': 'XV兽', 'STINGMON': '毒蜂兽',
     'PAILDRAMON': '神鹰龙兽', 'DINOBEEMON': '恐龙蜂兽', 'IMPERIAL DM': '帝皇龙甲兽 龙',
     'IMPERIAL FM': '帝皇龙甲兽 斗士', 'IMPERIAL PM': '帝皇龙甲兽 圣骑士',
+    'RELEMON': '幼狐兽', 'POKOMON': '小狐兽', 'RENAMON': '妖狐兽', 'KYUBIMON': '九尾兽',
+    'YOUKOMON': '狐火兽', 'ICEDEVIMON': '冰恶魔兽', 'LYNXMON': '山猫兽', 'KUMBHIRAMON': '鼠神将兽',
+    'VIKARALAMON': '猪神将兽', 'TAOMON': '道袍兽', 'DOUMON': '道魔兽', 'CATURAMON': '狗神将兽',
+    'INDARAMON': '马神将兽', 'SAKUYAMON': '巫女兽', 'KUZUHAMON MM': '葛叶兽 巫女',
+    'PARASIMON': '寄生兽', 'SAKUYAMON X': '巫女兽X',
 }
 
 # Attacks, by their internal name (MOVES[i][0] in digimon_data.py).
@@ -102,6 +107,13 @@ MOVES = {
     'ESPADA BLADE': '双剑', 'DESPERADO BL': '亡命冲击波', 'DUAL NEEDLE': '双针', 'HELL MASQUE': '地狱假面',
     'MEGA CRUSHER': '巨型粉碎', 'POSITRON LSR': '正电子激光', 'SPLENDOR BLD': '光辉之刃',
     'OMEGA BLADE': '终极之刃', 'TRANSCEND SW': '超越之剑',
+    'POWER PAW': '力量之爪', 'DIAMOND STRM': '钻石风暴', 'DRAGON WHEEL': '龙之轮', 'FOX TAIL INF': '狐尾烈焰',
+    'FOXFIRE': '狐火', 'HELL WHEEL': '地狱之轮', 'FROZEN CLAW': '冰冻之爪', 'LYNX DANCE': '山猫之舞',
+    'RAT BLADE': '鼠之刃', 'VAJRA STAFF': '金刚杖', 'WILD RUSH': '野性冲撞', 'TUSK QUAKE': '獠牙震',
+    'TALISMAN': '光之符咒', 'THOUSND SPL': '千符咒', 'DARK TALISMN': '暗之符咒', 'CURSE FLAME': '诅咒之火',
+    'SWORD DANCE': '剑之舞', 'DEVA FANG': '神将之牙', 'HORSE KICK': '马踢', 'GALE RUSH': '疾风冲击',
+    'SPIRIT STRK': '灵魂一击', 'AMETHYST WND': '紫晶之风', 'DARK STAFF': '暗之杖', 'KUZUHA FLAME': '葛叶之火',
+    'PARASITE': '寄生', 'MIND CONTROL': '精神控制', 'X SPIRIT': 'X之魂', 'PURIFY RAY': '净化之光',
 }
 
 ITEMS = {
@@ -137,6 +149,9 @@ AREAS = {
     'ODAIBA': '台场', 'DIGIMON KAISER': '数码兽凯撒', 'DIGI-EGG RUINS': '数码蛋遗迹',
     'CONTROL SPIRE': '控制塔', 'KAISER BASE': '凯撒基地', 'DARK TOWER': '黑暗之塔',
     'BLACK GEAR': '黑色齿轮', 'DIGITAL WORLD': '数码世界',
+    'SHINJUKU': '新宿', 'GUILMON SHED': '基尔兽小屋', 'HYPNOS TOWER': '催眠塔',
+    'DIGITAL FIELD': '数码领域', 'ZHUQIAO LAIR': '朱雀兽之巢', 'DEVA TEMPLE': '神将神殿',
+    'D-REAPER ZONE': '死神区域', 'SOVEREIGN GATE': '四圣兽之门',
 }
 
 AVATARS = {
@@ -146,7 +161,7 @@ AVATARS = {
 
 # Region labels: the versions stay "VER.1".."VER.5"; the catch-all and the
 # Adventure version are translated.
-MISC = {'ALL': '全部', 'ADVENTURE': '冒险', 'IMPERIAL': '帝皇'}
+MISC = {'ALL': '全部', 'ADVENTURE': '冒险', 'IMPERIAL': '帝皇', 'RENAMON': '妖狐兽'}
 
 # English display string -> Chinese, for L(). Moves are not in here: they have
 # their own per-language table (move_names.h).

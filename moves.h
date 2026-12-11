@@ -240,9 +240,37 @@ enum MoveId : uint8_t {
   MV_SPLENDOR_BLD,
   MV_OMEGA_BLADE,
   MV_TRANSCEND_SW,
+  MV_POWER_PAW,
+  MV_DIAMOND_STRM,
+  MV_DRAGON_WHEEL,
+  MV_FOX_TAIL_INF,
+  MV_FOXFIRE,
+  MV_HELL_WHEEL,
+  MV_FROZEN_CLAW,
+  MV_LYNX_DANCE,
+  MV_RAT_BLADE,
+  MV_VAJRA_STAFF,
+  MV_WILD_RUSH,
+  MV_TUSK_QUAKE,
+  MV_TALISMAN,
+  MV_THOUSND_SPL,
+  MV_DARK_TALISMN,
+  MV_CURSE_FLAME,
+  MV_SWORD_DANCE,
+  MV_DEVA_FANG,
+  MV_HORSE_KICK,
+  MV_GALE_RUSH,
+  MV_SPIRIT_STRK,
+  MV_AMETHYST_WND,
+  MV_DARK_STAFF,
+  MV_KUZUHA_FLAME,
+  MV_PARASITE,
+  MV_MIND_CONTROL,
+  MV_X_SPIRIT,
+  MV_PURIFY_RAY,
   MV_STRUGGLE,
 };
-#define MOVE_COUNT 193
+#define MOVE_COUNT 221
 
 static const MoveEntry MOVE_TBL[MOVE_COUNT] = {
   { "-", T_NEUTRAL, MC_STATUS, 0, 0, EF_NONE, 0, 0, 0, TG_SELF, AIL_NONE, 0 },  // 0: unused
@@ -437,14 +465,42 @@ static const MoveEntry MOVE_TBL[MOVE_COUNT] = {
   { "SPLENDOR BLD", T_LIGHT, MC_PHYS, 115, 100, EF_NONE, 0, 0, 0, TG_FOE, AIL_NONE, 0 },  // 189
   { "OMEGA BLADE", T_LIGHT, MC_PHYS, 125, 100, EF_NONE, 0, 0, 0, TG_FOE, AIL_NONE, 0 },  // 190
   { "TRANSCEND SW", T_LIGHT, MC_SPEC, 140, 90, EF_NONE, 0, 0, 0, TG_FOE, AIL_NONE, 0 },  // 191
-  { "STRUGGLE", T_NEUTRAL, MC_PHYS, 50, 0, EF_RECOIL, 4, 0, 0, TG_FOE, AIL_NONE, 0 },  // 192
+  { "POWER PAW", T_NEUTRAL, MC_PHYS, 45, 100, EF_PRIORITY, 1, 0, 0, TG_FOE, AIL_NONE, 0 },  // 192
+  { "DIAMOND STRM", T_WIND, MC_SPEC, 55, 100, EF_NONE, 0, 0, 0, TG_FOE, AIL_NONE, 0 },  // 193
+  { "DRAGON WHEEL", T_FIRE, MC_SPEC, 75, 100, EF_NONE, 0, 0, 0, TG_FOE, AIL_NONE, 0 },  // 194
+  { "FOX TAIL INF", T_FIRE, MC_SPEC, 90, 100, EF_NONE, 0, 0, 0, TG_FOE, AIL_BURN, 20 },  // 195
+  { "FOXFIRE", T_FIRE, MC_SPEC, 75, 100, EF_NONE, 0, 0, 0, TG_FOE, AIL_NONE, 0 },  // 196
+  { "HELL WHEEL", T_DARK, MC_SPEC, 90, 100, EF_NONE, 0, 0, 0, TG_FOE, AIL_BURN, 20 },  // 197
+  { "FROZEN CLAW", T_WATER, MC_PHYS, 75, 100, EF_NONE, 0, 0, 0, TG_FOE, AIL_FREEZE, 10 },  // 198
+  { "LYNX DANCE", T_FIRE, MC_PHYS, 55, 100, EF_NONE, 0, 0, 0, TG_FOE, AIL_NONE, 0 },  // 199
+  { "RAT BLADE", T_EARTH, MC_PHYS, 95, 100, EF_PRIORITY, 1, 0, 0, TG_FOE, AIL_NONE, 0 },  // 200
+  { "VAJRA STAFF", T_EARTH, MC_PHYS, 115, 90, EF_NONE, 0, 0, 0, TG_FOE, AIL_NONE, 0 },  // 201
+  { "WILD RUSH", T_EARTH, MC_PHYS, 95, 100, EF_NONE, 0, 0, 0, TG_FOE, AIL_NONE, 0 },  // 202
+  { "TUSK QUAKE", T_EARTH, MC_PHYS, 115, 90, EF_NONE, 0, 0, 0, TG_FOE, AIL_NONE, 0 },  // 203
+  { "TALISMAN", T_LIGHT, MC_SPEC, 95, 100, EF_NONE, 0, 0, 0, TG_FOE, AIL_NONE, 0 },  // 204
+  { "THOUSND SPL", T_LIGHT, MC_SPEC, 115, 90, EF_NONE, 0, 0, 0, TG_FOE, AIL_NONE, 0 },  // 205
+  { "DARK TALISMN", T_DARK, MC_SPEC, 95, 100, EF_NONE, 0, 0, 0, TG_FOE, AIL_NONE, 0 },  // 206
+  { "CURSE FLAME", T_DARK, MC_SPEC, 115, 90, EF_NONE, 0, 0, 0, TG_FOE, AIL_BURN, 20 },  // 207
+  { "SWORD DANCE", T_EARTH, MC_PHYS, 95, 100, EF_NONE, 0, 0, 0, TG_FOE, AIL_NONE, 0 },  // 208
+  { "DEVA FANG", T_EARTH, MC_PHYS, 115, 90, EF_NONE, 0, 0, 0, TG_FOE, AIL_NONE, 0 },  // 209
+  { "HORSE KICK", T_WIND, MC_PHYS, 95, 100, EF_NONE, 0, 0, 0, TG_FOE, AIL_NONE, 0 },  // 210
+  { "GALE RUSH", T_WIND, MC_SPEC, 115, 90, EF_NONE, 0, 0, 0, TG_FOE, AIL_NONE, 0 },  // 211
+  { "SPIRIT STRK", T_LIGHT, MC_PHYS, 115, 100, EF_NONE, 0, 0, 0, TG_FOE, AIL_NONE, 0 },  // 212
+  { "AMETHYST WND", T_WIND, MC_SPEC, 135, 90, EF_NONE, 0, 0, 0, TG_FOE, AIL_NONE, 0 },  // 213
+  { "DARK STAFF", T_DARK, MC_PHYS, 115, 100, EF_NONE, 0, 0, 0, TG_FOE, AIL_NONE, 0 },  // 214
+  { "KUZUHA FLAME", T_DARK, MC_SPEC, 135, 90, EF_NONE, 0, 0, 0, TG_FOE, AIL_BURN, 20 },  // 215
+  { "PARASITE", T_DARK, MC_SPEC, 115, 100, EF_DRAIN, 50, 0, 0, TG_FOE, AIL_NONE, 0 },  // 216
+  { "MIND CONTROL", T_DARK, MC_SPEC, 130, 90, EF_NONE, 0, 0, 0, TG_FOE, AIL_CONFUSE, 30 },  // 217
+  { "X SPIRIT", T_LIGHT, MC_PHYS, 125, 100, EF_NONE, 0, 0, 0, TG_FOE, AIL_NONE, 0 },  // 218
+  { "PURIFY RAY", T_LIGHT, MC_SPEC, 140, 90, EF_NONE, 0, 0, 0, TG_FOE, AIL_NONE, 0 },  // 219
+  { "STRUGGLE", T_NEUTRAL, MC_PHYS, 50, 0, EF_RECOIL, 4, 0, 0, TG_FOE, AIL_NONE, 0 },  // 220
 };
 
 // Learnsets, CSR: Digimon n owns LEARN_TBL[LEARN_OFS[n] .. LEARN_OFS[n + 1]).
 // Every entry carries a real level (there are no TMs).
 struct LearnEntry { uint8_t move; uint8_t level; };
 
-static const LearnEntry LEARN_TBL[619] = {
+static const LearnEntry LEARN_TBL[706] = {
   {   1,   1 }, {   1,   1 }, {   2,   2 }, {   2,   1 }, {  13,   7 }, {  11,  10 },
   {   3,  13 }, {   8,  17 }, {   4,  20 }, {   2,   1 }, {  14,   7 }, {  11,  10 },
   {  25,  12 }, {   3,  13 }, {   8,  17 }, {   4,  20 }, {   2,   1 }, {  15,  25 },
@@ -548,7 +604,21 @@ static const LearnEntry LEARN_TBL[619] = {
   { 185,  49 }, {  10,  53 }, { 186,  54 }, {   7,  63 }, {   6,   1 }, { 187,  61 },
   { 188,  66 }, {  12,  67 }, {   7,  71 }, {   6,   1 }, { 189,  61 }, { 120,  66 },
   {  12,  67 }, {   7,  71 }, {   6,   1 }, { 190,  61 }, { 191,  66 }, {  12,  67 },
-  {   7,  71 },
+  {   7,  71 }, {   1,   1 }, {   1,   1 }, {   2,   2 }, {   2,   1 }, { 192,   7 },
+  {  11,  10 }, { 193,  12 }, {   3,  13 }, {   8,  17 }, {   4,  20 }, {   2,   1 },
+  { 194,  25 }, { 195,  30 }, {   5,  33 }, {   9,  37 }, {   6,  41 }, {  12,  45 },
+  {   2,   1 }, { 196,  25 }, { 197,  30 }, {   5,  33 }, {   9,  37 }, {   6,  41 },
+  {  12,  45 }, {   2,   1 }, { 198,  25 }, {  26,  30 }, {   5,  33 }, {   9,  37 },
+  {   6,  41 }, {  12,  45 }, {   2,   1 }, { 199,  25 }, {   5,  33 }, {   9,  37 },
+  {   6,  41 }, {  12,  45 }, {   5,   1 }, { 200,  49 }, {  10,  53 }, { 201,  54 },
+  {   7,  63 }, {   5,   1 }, { 202,  49 }, {  10,  53 }, { 203,  54 }, {   7,  63 },
+  {   5,   1 }, { 204,  49 }, {  10,  53 }, { 205,  54 }, {   7,  63 }, {   5,   1 },
+  { 206,  49 }, {  10,  53 }, { 207,  54 }, {   7,  63 }, {   5,   1 }, { 208,  49 },
+  {  10,  53 }, { 209,  54 }, {   7,  63 }, {   5,   1 }, { 210,  49 }, {  10,  53 },
+  { 211,  54 }, {   7,  63 }, {   6,   1 }, { 212,  61 }, { 213,  66 }, {  12,  67 },
+  {   7,  71 }, {   6,   1 }, { 214,  61 }, { 215,  66 }, {  12,  67 }, {   7,  71 },
+  {   6,   1 }, { 216,  61 }, { 217,  66 }, {  12,  67 }, {   7,  71 }, {   6,   1 },
+  { 218,  61 }, { 219,  66 }, {  12,  67 }, {   7,  71 },
 };
 
 static const uint16_t LEARN_OFS[DEX_COUNT + 2] = {
@@ -561,7 +631,9 @@ static const uint16_t LEARN_OFS[DEX_COUNT + 2] = {
     384,   386,   392,   398,   405,   412,   419,   426,   433,   440,   446,   451,
     456,   461,   466,   471,   476,   477,   479,   485,   491,   498,   505,   512,
     519,   525,   530,   535,   540,   545,   550,   555,   560,   561,   562,   564,
-    566,   573,   580,   587,   594,   599,   604,   609,   614,   619,
+    566,   573,   580,   587,   594,   599,   604,   609,   614,   619,   620,   622,
+    629,   636,   643,   650,   656,   661,   666,   671,   676,   681,   686,   691,
+    696,   701,   706,
 };
 
 static inline uint8_t learnCount(int16_t dex) {
