@@ -32,14 +32,25 @@ int main(){
   render();
   ck(pet.awaitingStarter(), "a brand new save asks for a starter");
 
-  // --- each version's single Baby I, pinned
-  const int16_t want[] = { 1, 18, 35, 54, 71, 88 };
-  static_assert(sizeof(want) / sizeof(want[0]) == REGION_COUNT - 1, "one Baby I per version");
+  // --- each version's Baby I, pinned. Imperialdramon is the one version with
+  // two eggs (Chicomon for V-mon, Leafmon for Wormmon), so it gets the picker.
+  // VITAL EX has three: Relemon and Mokumon, then Ver.1's Botamon, which its
+  // Wolfmon tree starts from (Botamon -> Wanyamon there).
+  const int16_t want[][10] = { {1}, {18}, {35}, {54}, {71}, {88}, {104,105},
+                               {117,134,1} };
+  static_assert(sizeof(want) / sizeof(want[0]) == REGION_COUNT - 1, "a row per version");
+  bool all[DEX_COUNT + 1] = { false };
+  uint8_t distinct = 0;
   for (uint8_t r = 0; r < REGION_COUNT - 1; r++) {
     char m[64]; snprintf(m,sizeof(m),"%s hatches its Baby I", REGIONS[r].name);
-    ck(REGIONS[r].starterCount == 1 && REGIONS[r].starters[0] == want[r] && regionHatchable(r), m);
+    uint8_t n = 0;
+    while (n < 10 && want[r][n]) n++;
+    bool ok = REGIONS[r].starterCount == n && regionHatchable(r);
+    for (uint8_t i = 0; ok && i < n; i++) ok = REGIONS[r].starters[i] == want[r][i];
+    ck(ok, m);
+    for (uint8_t i = 0; i < n; i++) if (!all[want[r][i]]) { all[want[r][i]] = true; distinct++; }
   }
-  ck(REGIONS[REGION_ALL].starterCount == REGION_COUNT - 1, "the mixed pool holds every version's Baby I");
+  ck(REGIONS[REGION_ALL].starterCount == distinct, "the mixed pool holds every version's Baby I");
 
   // --- drive the real flow through onTap: VER.2, and its egg is there at once
   onTap(233, regionRowY(1));                  // VER.2

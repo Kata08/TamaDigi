@@ -3,54 +3,104 @@
   "regions": {
     "ver1": {
       "index": 0,
-      "bytes": 1878200,
-      "crc32": "3fdb564b",
+      "bytes": 1960687,
+      "crc32": "498b734f",
       "sprites": 35,
       "equivalent": [
-        "bc98d9a1"
+        "bc98d9a1",
+        "3fdb564b",
+        "66bc2299",
+        "df88341c",
+        "e7ebc454",
+        "17218226"
       ]
     },
     "ver2": {
       "index": 1,
-      "bytes": 1882808,
-      "crc32": "b911ea6e",
+      "bytes": 1965295,
+      "crc32": "cde7f97f",
       "sprites": 35,
       "equivalent": [
-        "7e277888"
+        "7e277888",
+        "b911ea6e",
+        "0c116bc8",
+        "1db7c96e",
+        "b6fbb3dc",
+        "02cffbc6"
       ]
     },
     "ver3": {
       "index": 2,
-      "bytes": 2123202,
-      "crc32": "eb063f84",
+      "bytes": 2205689,
+      "crc32": "4ac2297e",
       "sprites": 39,
       "equivalent": [
-        "f8268ffc"
+        "f8268ffc",
+        "eb063f84",
+        "a317513c",
+        "7f7ecccb",
+        "a34f525a",
+        "71d97215"
       ]
     },
     "ver4": {
       "index": 3,
-      "bytes": 1976102,
-      "crc32": "f9fe29ac",
+      "bytes": 2058589,
+      "crc32": "88982943",
       "sprites": 35,
       "equivalent": [
-        "95a4f1cd"
+        "95a4f1cd",
+        "f9fe29ac",
+        "0afbf2f3",
+        "8c5e53e0",
+        "0fd1610f",
+        "c3ba99f2"
       ]
     },
     "ver5": {
       "index": 4,
-      "bytes": 1932638,
-      "crc32": "675eacd3",
+      "bytes": 2015125,
+      "crc32": "5623d7b8",
       "sprites": 35,
       "equivalent": [
-        "0ef33ef6"
+        "0ef33ef6",
+        "675eacd3",
+        "a9e25522",
+        "c1274fb3",
+        "48a60cee",
+        "cb7e3a25"
       ]
     },
     "adventure": {
       "index": 5,
-      "bytes": 1800941,
-      "crc32": "bd4e124e",
-      "sprites": 33
+      "bytes": 1883428,
+      "crc32": "b1d897c0",
+      "sprites": 33,
+      "equivalent": [
+        "bd4e124e",
+        "e01f20c1",
+        "9057bf90",
+        "cf882b4d",
+        "17fa44c9"
+      ]
+    },
+    "imperial": {
+      "index": 6,
+      "bytes": 2390585,
+      "crc32": "dc0ca9da",
+      "sprites": 27,
+      "equivalent": [
+        "afe31855",
+        "759603b3",
+        "f1ac5b43",
+        "8495cd1f"
+      ]
+    },
+    "vitalex": {
+      "index": 7,
+      "bytes": 9462769,
+      "crc32": "36ab8971",
+      "sprites": 95
     }
   }
 }

@@ -129,7 +129,39 @@ static const Trainer TRAINERS_ADVENTURE[TRAINER_COUNT] = {
   { "ROSEMON",      "CHAMPION",      T_PLANT,    4, { {97,56},{101,62},{102,64},{103,66} } },
 };
 
-#define GYM_REGIONS 6
+static const Trainer TRAINERS_IMPERIAL[TRAINER_COUNT] = {
+  { "CHIBIMON",     "ODAIBA",        T_NEUTRAL,  3, { {104,3},{106,4},{106,5} } },
+  { "VEEMON",       "DIGIMON KAISER", T_NEUTRAL,  2, { {109,8},{108,9} } },
+  { "WORMMON",      "DIGI-EGG RUINS", T_PLANT,    3, { {108,12},{109,13},{109,14} } },
+  { "STINGMON",     "CONTROL SPIRE", T_PLANT,    3, { {108,22},{110,26},{111,28} } },
+  { "EXVEEMON",     "KAISER BASE",   T_LIGHT,    3, { {109,25},{111,29},{110,31} } },
+  { "STINGMON",     "DARK TOWER",    T_PLANT,    3, { {108,28},{110,32},{111,34} } },
+  { "EXVEEMON",     "BLACK GEAR",    T_LIGHT,    3, { {109,31},{111,35},{110,37} } },
+  { "STINGMON",     "DIGITAL WORLD", T_PLANT,    3, { {108,34},{110,38},{111,40} } },
+  { "DINOBEEMON",   "ELITE",         T_PLANT,    3, { {110,44},{112,49},{113,51} } },
+  { "PAILDRAMON",   "ELITE",         T_FIRE,     3, { {111,46},{113,51},{112,53} } },
+  { "DINOBEEMON",   "ELITE",         T_PLANT,    3, { {110,48},{112,53},{113,55} } },
+  { "PAILDRAMON",   "ELITE",         T_FIRE,     3, { {111,50},{113,55},{112,57} } },
+  { "IMPERIAL PM",  "CHAMPION",      T_LIGHT,    4, { {112,56},{114,62},{115,64},{116,66} } },
+};
+
+static const Trainer TRAINERS_VITAL_EX[TRAINER_COUNT] = {
+  { "POKOMON",      "SHINJUKU",      T_NEUTRAL,  2, { {118,4},{118,5} } },
+  { "RENAMON",      "HYPNOS TOWER",  T_WIND,     2, { {136,8},{119,9} } },
+  { "FLAMON",       "DIGITAL FIELD", T_FIRE,     3, { {119,12},{136,13},{136,14} } },
+  { "YOUKOMON",     "DEVA TEMPLE",   T_FIRE,     3, { {119,22},{120,26},{121,28} } },
+  { "ICEDEVIMON",   "WARRIOR RUINS", T_WATER,    3, { {136,25},{121,29},{122,31} } },
+  { "LYNXMON",      "ROYAL CASTLE",  T_FIRE,     3, { {119,28},{122,32},{123,34} } },
+  { "AGNIMON",      "D-REAPER ZONE", T_FIRE,     3, { {136,31},{123,35},{138,37} } },
+  { "STARMON",      "SOVEREIGN GATE", T_LIGHT,    3, { {119,34},{138,38},{139,40} } },
+  { "VIKARALAMON",  "ELITE",         T_EARTH,    3, { {120,44},{124,49},{125,51} } },
+  { "TAOMON",       "ELITE",         T_LIGHT,    3, { {121,46},{125,51},{126,53} } },
+  { "DOUMON",       "ELITE",         T_DARK,     3, { {122,48},{126,53},{127,55} } },
+  { "CATURAMON",    "ELITE",         T_EARTH,    3, { {123,50},{127,55},{128,57} } },
+  { "ANC MERMAIMON", "CHAMPION",      T_WATER,    5, { {124,56},{130,62},{133,64},{149,66},{163,68} } },
+};
+
+#define GYM_REGIONS 8
 static const TrainerSet TRAINER_SETS[GYM_REGIONS] = {
   { TRAINERS_VER1, "VER.1" },
   { TRAINERS_VER2, "VER.2" },
@@ -137,6 +169,8 @@ static const TrainerSet TRAINER_SETS[GYM_REGIONS] = {
   { TRAINERS_VER4, "VER.4" },
   { TRAINERS_VER5, "VER.5" },
   { TRAINERS_ADVENTURE, "ADVENTURE" },
+  { TRAINERS_IMPERIAL, "IMPERIAL" },
+  { TRAINERS_VITAL_EX, "VITAL EX" },
 };
 
 // Hard mode reruns the same ladder with perfect IVs and a smarter AI.

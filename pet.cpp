@@ -751,13 +751,13 @@ bool Pet::lineHasUnregistered(int16_t base) const {
   if (base < 1 || base > DEX_COUNT) return false;
   int16_t q[DEX_COUNT + 1];
   bool seen[DEX_COUNT + 1] = { false };
-  uint8_t head = 0, tail = 0;
+  uint16_t head = 0, tail = 0;
   q[tail++] = base;
   seen[base] = true;
   while (head < tail) {
     int16_t cur = q[head++];
     if (speciesHasArt(cur) && !isRegistered(cur)) return true;
-    for (uint8_t i = 0; i < EVO_COUNT; i++) {
+    for (uint16_t i = 0; i < EVO_COUNT; i++) {
       if (EVO_TBL[i].from != cur) continue;
       int16_t t = (int16_t)EVO_TBL[i].to;
       if (t >= 1 && t <= DEX_COUNT && !seen[t] && tail <= DEX_COUNT) { seen[t] = true; q[tail++] = t; }
@@ -773,15 +773,26 @@ uint8_t Pet::trainingTotal() const {
   return t > 255 ? 255 : (uint8_t)t;
 }
 
+// A branch out of a Digimon that ANOTHER version owns can belong to one version
+// only: the VITAL EX trees run through Agumon, Greymon, Gabumon and others, and
+// those routes must not change how Ver.1's Greymon grows up. Such a rule names
+// its version and applies only while that version is the one being played;
+// every other rule says EVO_ANY_REGION. In the mixed ALL pool none of the
+// version-only routes apply, so each Digimon keeps its own version's tree.
+bool Pet::evoRuleApplies(const DigiEvo &e) const {
+  return e.region == EVO_ANY_REGION || e.region == region;
+}
+
 // THE digivolution answer: the first branch out of the current form whose
 // conditions hold and whose target this player can actually be shown. 0 means
 // none does -- a Champion that has not won enough stays a Champion.
 int16_t Pet::digiTarget() const {
   if (isEgg() || speciesId < 1 || speciesId > DEX_COUNT) return 0;
   const uint8_t cm = careMistakes, tr = trainingTotal();
-  for (uint8_t i = 0; i < EVO_COUNT; i++) {
+  for (uint16_t i = 0; i < EVO_COUNT; i++) {
     const DigiEvo &e = EVO_TBL[i];
     if ((int16_t)e.from != speciesId) continue;
+    if (!evoRuleApplies(e)) continue;
     if (cm < e.minCare || (e.maxCare != EVO_ANY && cm > e.maxCare)) continue;
     if (tr < e.minTrain || (e.maxTrain != EVO_ANY && tr > e.maxTrain)) continue;
     if (wins < e.minWins) continue;
@@ -796,8 +807,9 @@ int16_t Pet::digiTarget() const {
 uint8_t Pet::winsNeeded() const {
   if (isEgg()) return 0;
   uint8_t best = 255;
-  for (uint8_t i = 0; i < EVO_COUNT; i++)
-    if ((int16_t)EVO_TBL[i].from == speciesId && EVO_TBL[i].minWins < best)
+  for (uint16_t i = 0; i < EVO_COUNT; i++)
+    if ((int16_t)EVO_TBL[i].from == speciesId && evoRuleApplies(EVO_TBL[i]) &&
+        EVO_TBL[i].minWins < best)
       best = EVO_TBL[i].minWins;
   return best == 255 ? 0 : best;
 }
@@ -816,7 +828,7 @@ uint8_t Pet::eggRarity() const {
 // completa, castigada por una escapada) y sesgo hacia lineas incompletas
 // Room for the candidate list. A whole rarity tier of a 386-Digimon dex is far
 // more than the 80 the Ver.1-only build needed.
-#define CAND_MAX 260
+#define CAND_MAX 320
 
 uint16_t gRegionArt = 0xFFFF;   // everything, until the SD narrows it
 
@@ -905,8 +917,8 @@ int16_t Pet::pickEggSpecies() {
   // primera partida: inicial clasico -- del version elegida, so a Ver.2 run
   // starts with a Ver.2 starter rather than a Ver.1 one
   if (registeredCount() == 0) {
-    int16_t ok[8]; uint8_t n = 0;
-    for (uint8_t i = 0; i < rg.starterCount && n < 8; i++)
+    int16_t ok[16]; uint8_t n = 0;
+    for (uint8_t i = 0; i < rg.starterCount && n < 16; i++)
       if (speciesShowable(rg.starters[i])) ok[n++] = rg.starters[i];
     return n ? ok[random(n)] : rg.starters[random(rg.starterCount)];
   }
@@ -937,6 +949,17 @@ int16_t Pet::pickEggSpecies() {
         // it would be a creature that can only ever draw as a number. It keeps
         // its dex slot; it is simply not something an egg can contain.
         if (!speciesHasArt(d)) continue;
+        cand[n++] = d;
+      }
+      // A version may also hatch Baby Is another version owns (VITAL EX starts
+      // trees from Botamon, Punimon, Yuramon and YukimiBotamon). Those sit
+      // outside its dex block, so the loop above never sees them.
+      for (uint8_t i = 0; i < rg.starterCount && n < CAND_MAX; i++) {
+        int16_t d = rg.starters[i];
+        if (d >= rg.lo && d <= rg.hi) continue;
+        if (DEX_TBL[d].rarity != t) continue;
+        if (pass == 0 && !lineHasUnregistered(d)) continue;
+        if (!speciesShowable(d)) continue;
         cand[n++] = d;
       }
       if (n > 0) return cand[random(n)];

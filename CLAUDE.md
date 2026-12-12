@@ -44,7 +44,28 @@ clock (`STAGE_ENTRY`) decides WHEN; the rules decide INTO WHAT. Care mistakes an
 wins reset at every digivolution. `wins` lives in the pet checkpoint's former
 padding byte, so the record layout did not change.
 
-**The Adventure version is the one tree written by hand.** Its partners were on
+**The Imperial version (104-116) is also written by hand**, with Vital Bracelet
+BE sprites committed as whole sheets in `tools/sprites_vb/` and cut by
+`vb_frames()`. They are full-resolution art, so they pack at x1, not x2, and
+carry real walk frames. It is the one version with TWO starters (Chicomon,
+Leafmon), so its egg goes through the starter picker; `imperial_test` pins the
+tree, including the three Imperialdramon modes chosen by care at the Mega.
+
+**VITAL EX (117-163)** is the Renamon EX, Agnimon EX and Wolfmon EX trees of
+the Vital Bracelet DM, minus what other versions already have, two idle frames each in `tools/sprites_vbdm/`,
+packed at x1 (source_for() returns -2). Its trees run through other versions'
+Digimon, so those branches carry an eighth field, the version, and
+`DigiEvo.region` limits them to it (`Pet::evoRuleApplies`); they sit FIRST in
+EVOLUTIONS because the first matching branch wins, and `first_target` /
+`evolve_level` ignore them, so Ver.1's Greymon keeps its own evolvesTo. Its
+starters include Ver.1's Botamon (the Wolfmon tree's Baby I), which
+`pickEggSpecies` also draws. The evolution table has passed 255 entries, which
+outgrew every `uint8_t` loop over it: keep counters over DEX_COUNT/EVO_COUNT
+16-bit. Attacks are still
+stored as bytes (255 max), so EX Digimon reuse existing attacks.
+`vitalex_test` pins that Ver.1 and ALL are untouched.
+
+**The Adventure version was the first tree written by hand.** Its partners were on
 no 1997 V-Pet, so their sprites are Digimon Pendulum COLOR ones, committed in
 `tools/sprites_penc/` (the only sprites that ARE committed loose, because there
 is no sheet to re-download them from). Each has two frames; `two_frame_set()` in

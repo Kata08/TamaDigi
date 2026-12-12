@@ -64,10 +64,14 @@ int main(){
       int out=0;
       for (int i=0;i<400;i++){
         int16_t d = p.pickEggSpecies();
-        if (d < ri.lo || d > ri.hi) out++;
+        // a version may also hatch the Baby Is of others it lists as starters
+        // (VITAL EX: Botamon, Punimon, Yuramon, YukimiBotamon), never anything else
+        bool listed = false;
+        for (uint8_t k = 0; k < ri.starterCount; k++) if (ri.starters[k] == d) listed = true;
+        if ((d < ri.lo || d > ri.hi) && !listed) out++;
       }
       char msg[80];
-      snprintf(msg,sizeof(msg),"%s eggs stay within %u..%u", ri.name, ri.lo, ri.hi);
+      snprintf(msg,sizeof(msg),"%s eggs stay within %u..%u or its own starters", ri.name, ri.lo, ri.hi);
       ck(out==0, msg);
     }
   }

@@ -106,6 +106,18 @@ V1, V2, V3, V4, V5 = 'VER.1', 'VER.2', 'VER.3', 'VER.4', 'VER.5'
 # The Adventure partners, which no 1997 V-Pet had. Their sprites are the
 # Digimon Pendulum COLOR ones (tools/sprites_penc/, two frames each).
 V6 = 'ADVENTURE'
+# The Imperialdramon line (Digimon Adventure 02), with two eggs: Chicomon
+# raises a V-mon, Leafmon a Wormmon. Their sprites are the Vital Bracelet BE
+# ones (BEM#0128, tools/sprites_vb/), full-resolution art packed at x1.
+V7 = 'IMPERIAL'
+# Three trees of the Vital Bracelet Digital Monster's EX Dims -- Renamon EX,
+# Agnimon EX and Wolfmon EX -- minus the Digimon other versions already have:
+# 47 of them, with the Dims' own trees (after humulos.com). Sprites:
+# tools/sprites_vbdm/, two idle frames each. The Wolfmon tree starts from Ver.1's
+# Botamon and runs through Ver.5's Gizamon, Agnimon's through Ver.1's Meramon;
+# those branches carry V8 as an eighth field and apply only while VITAL EX is
+# the version being played.
+V8 = 'VITAL EX'
 
 ROSTER = [
     # ---------------- Ver.1 --------------------------------------------------
@@ -217,6 +229,68 @@ ROSTER = [
     (101, V6, 'Holydramon',           'MAGNADRAMON',   5, 'VACCINE', 'light',    'spec', ['FIRE TORNADO', 'HOLY FLAME']),
     (102, V6, 'Vikemon',              'VIKEMON',       5, 'VACCINE', 'water',    'phys', ['ARCTIC BLIZZ', 'MJOLLNIR']),
     (103, V6, 'Rosemon',              'ROSEMON',       5, 'DATA',    'plant',    'spec', ['THORN WHIP', 'FORBIDN TEMP']),
+    # ---------------- Imperialdramon -----------------------------------------
+    (104, V7, 'Chicomon',             'CHICOMON',      0, 'FREE',    'neutral',  'bal',  []),
+    (105, V7, 'Leafmon',              'LEAFMON',       0, 'FREE',    'neutral',  'bal',  []),
+    (106, V7, 'Chibimon',             'CHIBIMON',      1, 'FREE',    'neutral',  'bal',  []),
+    (107, V7, 'Minomon',              'MINOMON',       1, 'FREE',    'neutral',  'bal',  []),
+    (108, V7, 'V-mon',                'VEEMON',        2, 'FREE',    'neutral',  'phys', ['VEE HEADBUTT', 'BOOM PUNCH']),
+    (109, V7, 'Wormmon',              'WORMMON',       2, 'FREE',    'plant',    'spec', ['SILK THREAD', 'STICKY NET']),
+    (110, V7, 'XV-mon',               'EXVEEMON',      3, 'FREE',    'light',    'phys', ['CRITICAL STR', 'VEE LASER']),
+    (111, V7, 'Stingmon',             'STINGMON',      3, 'FREE',    'plant',    'fast', ['MOON SHOOTER', 'SPIKING STR']),
+    (112, V7, 'Paildramon',           'PAILDRAMON',    4, 'FREE',    'fire',     'phys', ['ESPADA BLADE', 'DESPERADO BL']),
+    (113, V7, 'Dinobeemon',           'DINOBEEMON',    4, 'FREE',    'plant',    'fast', ['DUAL NEEDLE', 'HELL MASQUE']),
+    (114, V7, 'Imperialdramon Dragon Mode',  'IMPERIAL DM', 5, 'FREE', 'fire',  'tank', ['MEGA CRUSHER', 'POSITRON LSR']),
+    (115, V7, 'Imperialdramon Fighter Mode', 'IMPERIAL FM', 5, 'FREE', 'light', 'phys', ['SPLENDOR BLD', 'GIGA DEATH']),
+    (116, V7, 'Imperialdramon Paladin Mode', 'IMPERIAL PM', 5, 'FREE', 'light', 'spec', ['OMEGA BLADE', 'TRANSCEND SW']),
+    # ---------------- VITAL EX ------------------------------------------------
+    (117, V8, 'Relemon'                   , 'RELEMON'        , 0, 'FREE'   , 'neutral' , 'bal' , []),
+    (118, V8, 'Pokomon'                   , 'POKOMON'        , 1, 'FREE'   , 'neutral' , 'bal' , []),
+    (119, V8, 'Renamon'                   , 'RENAMON'        , 2, 'DATA'   , 'wind'    , 'fast', ['POWER PAW', 'DIAMOND STRM']),
+    (120, V8, 'Kyubimon'                  , 'KYUBIMON'       , 3, 'DATA'   , 'fire'    , 'spec', ['DRAGON WHEEL', 'FOX TAIL INF']),
+    (121, V8, 'Youkomon'                  , 'YOUKOMON'       , 3, 'VIRUS'  , 'fire'    , 'spec', ['FOXFIRE', 'HELL WHEEL']),
+    (122, V8, 'Ice Devimon'               , 'ICEDEVIMON'     , 3, 'VIRUS'  , 'water'   , 'phys', ['FROZEN CLAW', 'ICE BLAST']),
+    (123, V8, 'Lynxmon'                   , 'LYNXMON'        , 3, 'DATA'   , 'fire'    , 'weak', ['LYNX DANCE']),
+    (124, V8, 'Kumbhiramon'               , 'KUMBHIRAMON'    , 4, 'DATA'   , 'earth'   , 'fast', ['RAT BLADE', 'VAJRA STAFF']),
+    (125, V8, 'Vikaralamon'               , 'VIKARALAMON'    , 4, 'DATA'   , 'earth'   , 'tank', ['WILD RUSH', 'TUSK QUAKE']),
+    (126, V8, 'Taomon'                    , 'TAOMON'         , 4, 'DATA'   , 'light'   , 'spec', ['TALISMAN', 'THOUSND SPL']),
+    (127, V8, 'Doumon'                    , 'DOUMON'         , 4, 'VIRUS'  , 'dark'    , 'spec', ['DARK TALISMN', 'CURSE FLAME']),
+    (128, V8, 'Caturamon'                 , 'CATURAMON'      , 4, 'DATA'   , 'earth'   , 'phys', ['SWORD DANCE', 'DEVA FANG']),
+    (129, V8, 'Indaramon'                 , 'INDARAMON'      , 4, 'DATA'   , 'wind'    , 'fast', ['HORSE KICK', 'GALE RUSH']),
+    (130, V8, 'Sakuyamon'                 , 'SAKUYAMON'      , 5, 'DATA'   , 'light'   , 'spec', ['SPIRIT STRK', 'AMETHYST WND']),
+    (131, V8, 'Kuzuhamon Miko Mode'       , 'KUZUHAMON MM'   , 5, 'VIRUS'  , 'dark'    , 'spec', ['DARK STAFF', 'KUZUHA FLAME']),
+    (132, V8, 'Parasimon'                 , 'PARASIMON'      , 5, 'VIRUS'  , 'dark'    , 'tank', ['PARASITE', 'MIND CONTROL']),
+    (133, V8, 'Sakuyamon X'               , 'SAKUYAMON X'    , 5, 'DATA'   , 'light'   , 'phys', ['X SPIRIT', 'PURIFY RAY']),
+    (134, V8, 'Mokumon'                   , 'MOKUMON'        , 0, 'FREE'   , 'neutral' , 'bal' , []),
+    (135, V8, 'Peti Meramon'              , 'PETIMERAMON'    , 1, 'FREE'   , 'neutral' , 'bal' , []),
+    (136, V8, 'Flamon'                    , 'FLAMON'         , 2, 'FREE'   , 'fire'    , 'phys', ['ROAR FIRE', 'DRAGON WHEEL']),
+    (137, V8, 'Gottsumon'                 , 'GOTTSUMON'      , 2, 'DATA'   , 'earth'   , 'phys', ['CRUSH DRILL', 'BEAST SWORD']),
+    (138, V8, 'Agnimon'                   , 'AGNIMON'        , 3, 'FREE'   , 'fire'    , 'spec', ['DRAGON WHEEL', 'FIRE BLAST']),
+    (139, V8, 'Starmon'                   , 'STARMON'        , 3, 'DATA'   , 'light'   , 'spec', ['LOVELY PUNCH', 'VEE LASER']),
+    (140, V8, 'Grottemon'                 , 'GROTTEMON'      , 3, 'FREE'   , 'earth'   , 'spec', ['CRUSH DRILL', 'SLAM TUSK']),
+    (141, V8, 'Aldamon'                   , 'ALDAMON'        , 4, 'FREE'   , 'fire'    , 'phys', ['HYPER HEAT', 'MEGA CRUSHER']),
+    (142, V8, 'Vritramon'                 , 'VRITRAMON'      , 4, 'FREE'   , 'fire'    , 'phys', ['FIRE BLAST', 'DESPERADO BL']),
+    (143, V8, 'Super Starmon'             , 'SUPERSTARMON'   , 4, 'DATA'   , 'light'   , 'phys', ['PIT PELTER', 'CELEST ARROW']),
+    (144, V8, 'Gigasmon'                  , 'GIGASMON'       , 4, 'FREE'   , 'earth'   , 'tank', ['HUNT CANNON', 'IRON FIST']),
+    (145, V8, 'Dark Super Starmon'        , 'DARKSUPERSTAR'  , 4, 'VIRUS'  , 'dark'    , 'phys', ['DEATH CLAW', 'DARK LANCE']),
+    (146, V8, 'Kaiser Greymon'            , 'KAISERGREYMON'  , 5, 'FREE'   , 'fire'    , 'phys', ['BANCHO FIST', 'BURN BANCHO']),
+    (147, V8, 'Ancient Greymon'           , 'ANCIENTGREYMON' , 5, 'VACCINE', 'neutral' , 'tank', ['MUSICAL FIST', 'GATLING MSL']),
+    (148, V8, 'Ancient Volcamon'          , 'ANCIENTVOLCAMON', 5, 'VIRUS'  , 'fire'    , 'tank', ['BANCHO FIST', 'BURN BANCHO']),
+    (149, V8, 'Susanoomon'                , 'SUSANOOMON'     , 5, 'VACCINE', 'light'   , 'spec', ['BIT BOMB', 'HOLY FLAME']),
+    (150, V8, 'Wanyamon'                  , 'WANYAMON'       , 1, 'FREE'   , 'neutral' , 'bal' , []),
+    (151, V8, 'Strabimon'                 , 'STRABIMON'      , 2, 'FREE'   , 'neutral' , 'phys', ['VEE HEADBUTT', 'HORN CHARGE']),
+    (152, V8, 'Wolfmon'                   , 'WOLFMON'        , 3, 'FREE'   , 'neutral' , 'fast', ['BEAM ARM', 'MEGA CLAW']),
+    (153, V8, 'Dobermon'                  , 'DOBERMON'       , 3, 'VACCINE', 'neutral' , 'spec', ['GREAT HORNS', 'MISSILE RAIN']),
+    (154, V8, 'Ranamon'                   , 'RANAMON'        , 3, 'FREE'   , 'water'   , 'spec', ['TOAD SONG', 'HOWLING BLST']),
+    (155, V8, 'Ebidramon'                 , 'EBIDRAMON'      , 3, 'DATA'   , 'water'   , 'spec', ['ICE BLAST', 'HOWLING BLST']),
+    (156, V8, 'Beowolfmon'                , 'BEOWOLFMON'     , 4, 'FREE'   , 'neutral' , 'fast', ['MISSILE RAIN', 'DEADLY BOMB']),
+    (157, V8, 'Garummon'                  , 'GARUMMON'       , 4, 'FREE'   , 'neutral' , 'phys', ['MISSILE RAIN', 'EGG BOMB']),
+    (158, V8, 'Calamaramon'               , 'CALAMARAMON'    , 4, 'FREE'   , 'water'   , 'phys', ['HAMMER BOOM', 'HARPOON TORP']),
+    (159, V8, 'Sirenmon'                  , 'SIRENMON'       , 4, 'DATA'   , 'water'   , 'phys', ['TIDE CRASH', 'FROST HOWL']),
+    (160, V8, 'Splashmon'                 , 'SPLASHMON'      , 4, 'VIRUS'  , 'water'   , 'phys', ['HARPOON TORP', 'FROST HOWL']),
+    (161, V8, 'Magna Garurumon'           , 'MAGNAGARURUMON' , 5, 'FREE'   , 'neutral' , 'phys', ['GATLING MSL', 'INFINITY CAN']),
+    (162, V8, 'Ancient Garurumon'         , 'ANC GARURUMON'  , 5, 'DATA'   , 'neutral' , 'tank', ['SMILEY BOMB', 'INFINITY CAN']),
+    (163, V8, 'Ancient Mermaimon'         , 'ANC MERMAIMON'  , 5, 'DATA'   , 'water'   , 'tank', ['LUNAR CLAW', 'TIDAL WAVE']),
 ]
 
 # Element overrides for the background biome (frosty ones live in the snow).
@@ -230,6 +304,8 @@ VERSIONS = [
     (V4, 54, 70, [54]),
     (V5, 71, 87, [71]),
     (V6, 88, 103, [88]),
+    (V7, 104, 116, [104, 105]),
+    (V8, 117, 163, [117, 134, 1]),
 ]
 
 # ---------------------------------------------------------------------------
@@ -304,7 +380,127 @@ EVOLUTIONS = (
     + [_up(92, 97, ULT_WINS), _up(95, 97, ULT_WINS),
        _up(93, 98, ULT_WINS), _up(94, 99, ULT_WINS), _up(96, 100, ULT_WINS),
        _up(97, 101, MEGA_WINS), _up(98, 102, MEGA_WINS), _up(99, 103, MEGA_WINS)]
+    # Imperialdramon: two eggs, two partners, one destination. Each line has
+    # a single Champion, so care decides at the Ultimate (a well-kept one
+    # becomes Paildramon, the rest Dinobeemon) and at the Mega: a perfect,
+    # well-trained Paildramon becomes Paladin Mode, a good one Fighter Mode,
+    # anything else -- and every Dinobeemon -- Dragon Mode.
+    + [_up(104, 106, 0), _up(105, 107, 0),
+       _up(106, 108, 0), _up(107, 109, 0),
+       _up(108, 110, 0), _up(109, 111, 0),
+       (110, 112, 0, 2, 0, NB, ULT_WINS), _up(110, 113, ULT_WINS),
+       (111, 112, 0, 2, 0, NB, ULT_WINS), _up(111, 113, ULT_WINS),
+       (112, 116, 0, 0, 80, NB, MEGA_WINS),
+       (112, 115, 0, 2, 40, NB, MEGA_WINS),
+       _up(112, 114, MEGA_WINS), _up(113, 114, MEGA_WINS)]
 )
+
+# VITAL EX: the Dims' trees. The version-only branches (out of Digimon another
+# version owns) must come FIRST, because the first matching branch wins and
+# Ver.1's own Greymon -> Metal Greymon would otherwise always match first.
+_EX_EVOLUTIONS = [
+    (142, 149, 0, 0, 120, 255, 20),
+    (143, 149, 0, 0, 120, 255, 20),
+    (157, 149, 0, 0, 120, 255, 20),
+    (158, 149, 0, 0, 120, 255, 20),
+    (156, 149, 0, 0, 120, 255, 20),
+    (141, 149, 0, 0, 120, 255, 20),
+    (119, 120, 0, 2, 40, 255, 0),
+    (119, 121, 0, 2, 0, 39, 0),
+    (119, 122, 3, 5, 40, 255, 0),
+    (119, 122, 3, 5, 0, 39, 0),
+    (119, 123, 0, 255, 0, 255, 0),
+    (120, 126, 0, 2, 0, 255, 5),
+    (120, 124, 3, 5, 0, 255, 5),
+    (120, 128, 0, 255, 0, 255, 5),
+    (123, 126, 0, 2, 0, 255, 5),
+    (123, 124, 3, 5, 0, 255, 5),
+    (123, 128, 0, 255, 0, 255, 5),
+    (121, 125, 0, 2, 0, 255, 5),
+    (121, 127, 3, 5, 0, 255, 5),
+    (121, 129, 0, 255, 0, 255, 5),
+    (122, 125, 0, 2, 0, 255, 5),
+    (122, 127, 3, 5, 0, 255, 5),
+    (122, 129, 0, 255, 0, 255, 5),
+    (124, 133, 0, 2, 40, 255, 15),
+    (124, 130, 0, 255, 0, 255, 15),
+    (126, 133, 0, 2, 40, 255, 15),
+    (126, 130, 0, 255, 0, 255, 15),
+    (127, 131, 0, 2, 40, 255, 15),
+    (127, 130, 0, 255, 0, 255, 15),
+    (125, 131, 0, 2, 40, 255, 15),
+    (125, 132, 0, 255, 0, 255, 15),
+    (129, 131, 0, 2, 40, 255, 15),
+    (129, 132, 0, 255, 0, 255, 15),
+    (128, 133, 0, 2, 40, 255, 15),
+    (128, 132, 0, 255, 0, 255, 15),
+    (117, 118, 0, 255, 0, 255, 0),
+    (118, 119, 0, 255, 0, 255, 0),
+    (135, 136, 0, 2, 0, 255, 0),
+    (135, 137, 0, 255, 0, 255, 0),
+    (136, 138, 0, 2, 40, 255, 0),
+    (136, 138, 0, 2, 0, 39, 0),
+    (136, 138, 3, 5, 40, 255, 0),
+    (136, 138, 3, 5, 0, 39, 0),
+    (136, 8, 0, 255, 0, 255, 0),
+    (137, 140, 0, 2, 40, 255, 0),
+    (137, 140, 0, 2, 0, 39, 0),
+    (137, 140, 3, 5, 40, 255, 0),
+    (137, 140, 3, 5, 0, 39, 0),
+    (137, 139, 0, 255, 0, 255, 0),
+    (138, 141, 0, 2, 0, 255, 5),
+    (138, 142, 0, 255, 0, 255, 5),
+    (8, 142, 0, 2, 0, 255, 5, V8),
+    (8, 145, 0, 255, 0, 255, 5, V8),
+    (139, 143, 0, 2, 0, 255, 5),
+    (139, 145, 0, 255, 0, 255, 5),
+    (140, 144, 0, 2, 0, 255, 5),
+    (140, 143, 0, 255, 0, 255, 5),
+    (141, 146, 0, 2, 40, 255, 15),
+    (141, 147, 0, 255, 0, 255, 15),
+    (142, 146, 0, 2, 40, 255, 15),
+    (142, 147, 0, 255, 0, 255, 15),
+    (143, 146, 0, 2, 40, 255, 15),
+    (143, 148, 0, 255, 0, 255, 15),
+    (144, 148, 0, 2, 40, 255, 15),
+    (144, 147, 0, 255, 0, 255, 15),
+    (145, 148, 0, 2, 40, 255, 15),
+    (145, 147, 0, 255, 0, 255, 15),
+    (134, 135, 0, 255, 0, 255, 0),
+    (150, 151, 0, 2, 0, 255, 0),
+    (150, 74, 0, 255, 0, 255, 0),
+    (151, 152, 0, 2, 40, 255, 0),
+    (151, 152, 0, 2, 0, 39, 0),
+    (151, 152, 3, 5, 40, 255, 0),
+    (151, 152, 3, 5, 0, 39, 0),
+    (151, 153, 0, 255, 0, 255, 0),
+    (74, 154, 0, 2, 40, 255, 0, V8),
+    (74, 154, 0, 2, 0, 39, 0, V8),
+    (74, 154, 3, 5, 40, 255, 0, V8),
+    (74, 154, 3, 5, 0, 39, 0, V8),
+    (74, 155, 0, 255, 0, 255, 0, V8),
+    (152, 156, 0, 2, 0, 255, 5),
+    (152, 157, 0, 255, 0, 255, 5),
+    (153, 157, 0, 2, 0, 255, 5),
+    (153, 160, 0, 255, 0, 255, 5),
+    (154, 158, 0, 2, 0, 255, 5),
+    (154, 159, 0, 255, 0, 255, 5),
+    (155, 159, 0, 2, 0, 255, 5),
+    (155, 160, 0, 255, 0, 255, 5),
+    (156, 161, 0, 2, 40, 255, 15),
+    (156, 162, 0, 255, 0, 255, 15),
+    (157, 161, 0, 2, 40, 255, 15),
+    (157, 162, 0, 255, 0, 255, 15),
+    (158, 161, 0, 2, 40, 255, 15),
+    (158, 163, 0, 255, 0, 255, 15),
+    (159, 163, 0, 2, 40, 255, 15),
+    (159, 162, 0, 255, 0, 255, 15),
+    (160, 163, 0, 2, 40, 255, 15),
+    (160, 162, 0, 255, 0, 255, 15),
+    (1, 150, 0, 255, 0, 255, 0, V8),
+]
+EVOLUTIONS = ([e for e in _EX_EVOLUTIONS if len(e) > 7] + list(EVOLUTIONS)
+              + [e for e in _EX_EVOLUTIONS if len(e) == 7])
 
 # ---------------------------------------------------------------------------
 # Attacks.
@@ -510,6 +706,53 @@ MOVES = [
     A('MJOLLNIR',     'electric', MC_PHYS, 135, 90, disp='MJOLLNIR THUNDER'),
     A('THORN WHIP',   'plant',   MC_PHYS, 115),
     A('FORBIDN TEMP', 'dark',    MC_SPEC, 135, 90, ail=AIL_CONFUSE, ach=20, disp='FORBIDDEN TEMPTATION'),
+    # --- Imperialdramon (also above Struggle, for the same reason) ----------
+    A('VEE HEADBUTT', 'neutral', MC_PHYS, 45),
+    A('BOOM PUNCH',   'neutral', MC_PHYS, 55, disp='BOOM BOOM PUNCH'),
+    A('SILK THREAD',  'plant',   MC_STATUS, 0, 95, EF_STAGE, 0, ST_SPE, -1, TG_FOE),
+    A('STICKY NET',   'plant',   MC_SPEC, 50, ail=AIL_PARA, ach=20),
+    A('CRITICAL STR', 'neutral', MC_PHYS, 75, disp='CRITICAL STRIKE'),
+    A('VEE LASER',    'light',   MC_SPEC, 90),
+    A('MOON SHOOTER', 'plant',   MC_SPEC, 70),
+    A('SPIKING STR',  'plant',   MC_PHYS, 90, eff=EF_PRIORITY, param=1, disp='SPIKING STRIKE'),
+    A('ESPADA BLADE', 'neutral', MC_PHYS, 95),
+    A('DESPERADO BL', 'fire',    MC_SPEC, 115, 90, disp='DESPERADO BLASTER'),
+    A('DUAL NEEDLE',  'plant',   MC_PHYS, 95, ail=AIL_POISON, ach=20),
+    A('HELL MASQUE',  'dark',    MC_SPEC, 115, 90, disp='HELL MASQUERADE'),
+    A('MEGA CRUSHER', 'fire',    MC_PHYS, 115),
+    A('POSITRON LSR', 'light',   MC_SPEC, 135, 90, eff=EF_RECHARGE, disp='POSITRON LASER'),
+    A('SPLENDOR BLD', 'light',   MC_PHYS, 115, disp='SPLENDOR BLADE'),
+    A('OMEGA BLADE',  'light',   MC_PHYS, 125),
+    A('TRANSCEND SW', 'light',   MC_SPEC, 140, 90, disp='TRANSCENDENT SWORD'),
+    # --- Renamon (also above Struggle) ---------------------------------------
+    A('POWER PAW',    'neutral', MC_PHYS, 45, eff=EF_PRIORITY, param=1),
+    A('DIAMOND STRM', 'wind',    MC_SPEC, 55, disp='DIAMOND STORM'),
+    A('DRAGON WHEEL', 'fire',    MC_SPEC, 75),
+    A('FOX TAIL INF', 'fire',    MC_SPEC, 90, ail=AIL_BURN, ach=20, disp='FOX TAIL INFERNO'),
+    A('FOXFIRE',      'fire',    MC_SPEC, 75),
+    A('HELL WHEEL',   'dark',    MC_SPEC, 90, ail=AIL_BURN, ach=20),
+    A('FROZEN CLAW',  'water',   MC_PHYS, 75, ail=AIL_FREEZE, ach=10),
+    A('LYNX DANCE',   'fire',    MC_PHYS, 55),
+    A('RAT BLADE',    'earth',   MC_PHYS, 95, eff=EF_PRIORITY, param=1),
+    A('VAJRA STAFF',  'earth',   MC_PHYS, 115, 90),
+    A('WILD RUSH',    'earth',   MC_PHYS, 95),
+    A('TUSK QUAKE',   'earth',   MC_PHYS, 115, 90),
+    A('TALISMAN',     'light',   MC_SPEC, 95, disp='TALISMAN OF LIGHT'),
+    A('THOUSND SPL',  'light',   MC_SPEC, 115, 90, disp='THOUSAND SPELLS'),
+    A('DARK TALISMN', 'dark',    MC_SPEC, 95, disp='DARK TALISMAN'),
+    A('CURSE FLAME',  'dark',    MC_SPEC, 115, 90, ail=AIL_BURN, ach=20),
+    A('SWORD DANCE',  'earth',   MC_PHYS, 95),
+    A('DEVA FANG',    'earth',   MC_PHYS, 115, 90),
+    A('HORSE KICK',   'wind',    MC_PHYS, 95),
+    A('GALE RUSH',    'wind',    MC_SPEC, 115, 90),
+    A('SPIRIT STRK',  'light',   MC_PHYS, 115, disp='SPIRIT STRIKE'),
+    A('AMETHYST WND', 'wind',    MC_SPEC, 135, 90, disp='AMETHYST WIND'),
+    A('DARK STAFF',   'dark',    MC_PHYS, 115),
+    A('KUZUHA FLAME', 'dark',    MC_SPEC, 135, 90, ail=AIL_BURN, ach=20),
+    A('PARASITE',     'dark',    MC_SPEC, 115, eff=EF_DRAIN, param=50),
+    A('MIND CONTROL', 'dark',    MC_SPEC, 130, 90, ail=AIL_CONFUSE, ach=30),
+    A('X SPIRIT',     'light',   MC_PHYS, 125),
+    A('PURIFY RAY',   'light',   MC_SPEC, 140, 90),
     # --- fallback, never learned: used when a slot list comes back empty ------
     A('STRUGGLE',     'neutral', MC_PHYS, 50, 0, EF_RECOIL, 4),
 ]
@@ -565,6 +808,10 @@ AREAS = {
          'DEVIL PEAK', 'TRIPLE CAVE', 'METAL CITY', 'MACHINE CORE'],
     V6: ['FILE ISLAND', 'GEKO CASTLE', 'DIGI SEA', 'SERVER CONT',
          'HIGHTON VIEW', 'DARK OCEAN', 'MYOTIS CASTLE', 'GENNAI HOUSE'],
+    V7: ['ODAIBA', 'DIGIMON KAISER', 'DIGI-EGG RUINS', 'CONTROL SPIRE',
+         'KAISER BASE', 'DARK TOWER', 'BLACK GEAR', 'DIGITAL WORLD'],
+    V8: ['SHINJUKU', 'HYPNOS TOWER', 'DIGITAL FIELD', 'DEVA TEMPLE',
+         'WARRIOR RUINS', 'ROYAL CASTLE', 'D-REAPER ZONE', 'SOVEREIGN GATE'],
 }
 
 
@@ -575,6 +822,8 @@ def _ladder(ver):
     mons = [r for r in ROSTER if r[1] == ver]
     by = lambda st: [r[0] for r in mons if r[4] == st]
     b1, b2, rk, ch, ul, mg = (by(i) for i in range(6))
+    if len(rk) == 1:                       # Renamon: a single Rookie fills both slots
+        rk = rk * 2
     bn = {r[0]: r for r in ROSTER}
     el = lambda d: bn[d][6]
     nm = lambda d: bn[d][3]
@@ -586,13 +835,17 @@ def _ladder(ver):
     out = [(nm(b2[0]), el(b2[0]), first),
            (nm(rk[0]), el(rk[0]), [(rk[1], 8), (rk[0], 9)]),
            (nm(rk[1]), el(rk[1]), [(rk[0], 12), (rk[1], 13), (rk[1], 14)])]
-    strong = ch[:-1]                       # the fail form is not a boss
+    # the fail form is not a boss; a version with only its two partners'
+    # Champions (Imperialdramon) has no fail form to drop
+    strong = ch[:-1] if len(ch) > 2 else ch
     for i in range(5):
         a, b = strong[i % len(strong)], strong[(i + 1) % len(strong)]
         out.append((nm(b), el(b), [(rk[i % 2], 22 + 3 * i), (a, 26 + 3 * i), (b, 28 + 3 * i)]))
     for i in range(4):
         u, u2 = ul[i % len(ul)], ul[(i + 1) % len(ul)]
-        out.append((nm(u2), el(u2), [(strong[i], 44 + 2 * i), (u, 49 + 2 * i), (u2, 51 + 2 * i)]))
+        out.append((nm(u2), el(u2), [(strong[i % len(strong)], 44 + 2 * i), (u, 49 + 2 * i), (u2, 51 + 2 * i)]))
+    if len(mg) > 4:                        # VITAL EX: four Megas spread over its Dims
+        mg = [mg[round(i * (len(mg) - 1) / 3)] for i in range(4)]
     out.append((nm(mg[-1]), el(mg[-1]),
                 [(ul[0], 56)] + [(m, 62 + 2 * k) for k, m in enumerate(mg)]))
     return out
@@ -613,14 +866,21 @@ def evolve_level(num):
     """The level a form is offered its digivolution: the NEXT stage's entry,
     or 0 if nothing leads out of it."""
     stage = by_num()[num][4]
-    if not any(e[0] == num for e in EVOLUTIONS):
+    if not any(e[0] == num and not _only(e) for e in EVOLUTIONS):
         return 0
     return STAGE_ENTRY[stage + 1]
 
 
+def _only(e):
+    """The version a branch is limited to, or None. Only branches out of a
+    Digimon another version owns carry one (the VITAL EX routes); they never
+    decide a Digimon's own evolveLevel or evolvesTo."""
+    return e[7] if len(e) > 7 else None
+
+
 def first_target(num):
     for e in EVOLUTIONS:
-        if e[0] == num:
+        if e[0] == num and not _only(e):
             return e[1]
     return 0
 

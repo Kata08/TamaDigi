@@ -108,6 +108,9 @@ int main(){
   {
     bool contained = true;
     for (int i = 0; i < EVO_COUNT; i++) {
+      // VITAL EX's version-only branches start some of its trees from
+      // YukimiBotamon; they never apply while ADVENTURE is being played
+      if (EVO_TBL[i].region != EVO_ANY_REGION) continue;
       bool from = EVO_TBL[i].from >= rg.lo && EVO_TBL[i].from <= rg.hi;
       bool to = EVO_TBL[i].to >= rg.lo && EVO_TBL[i].to <= rg.hi;
       if (from != to) contained = false;

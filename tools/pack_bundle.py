@@ -35,7 +35,7 @@ WEB = os.path.join(HERE, '..', 'web')
 import sys as _sys
 _sys.path.insert(0, HERE)
 from digimon_data import VERSIONS as _DEX_REGIONS
-REGIONS = [(name.lower().replace('.', ''), lo, hi) for name, lo, hi, _starters in _DEX_REGIONS]
+REGIONS = [(name.lower().replace('.', '').replace(' ', ''), lo, hi) for name, lo, hi, _starters in _DEX_REGIONS]
 
 GITHUB_LIMIT = 100 * 1024 * 1024
 INDEX = os.path.join(WEB, 'paks.json')

@@ -527,6 +527,7 @@ public:
   // to see which creature a switch landed on.
   int16_t eggPeek() const { return eggTarget; }
   int16_t rollInRegion(uint8_t r, uint8_t tier);
+  bool evoRuleApplies(const DigiEvo &e) const;  // version-only branches (VITAL EX)
   // THE digivolution answer: the first branch in EVO_TBL out of this form whose
   // conditions (care mistakes, training, wins) hold and whose target can be
   // shown. 0 = none. canEvolveNow() and digivolve() both ask it.

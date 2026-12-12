@@ -12,6 +12,7 @@
     "foesave_test",
     "gym_test",
     "i18n_test",
+    "imperial_test",
     "label_test",
     "link_test",
     "lossy_test",
@@ -28,6 +29,7 @@
     "stats_test",
     "synth_test",
     "trainer_test",
+    "vitalex_test",
     "wild_test"
   ],
   "host": {

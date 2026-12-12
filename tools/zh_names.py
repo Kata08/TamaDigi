@@ -44,6 +44,51 @@ DIGIMON = {
     'GATOMON': '迪路兽', 'IKKAKUMON': '海狮兽', 'TOGEMON': '仙人掌兽', 'WIZARDMON': '巫师兽',
     'GEKOMON': '青蛙兽', 'ANGEWOMON': '天女兽', 'ZUDOMON': '祖顿兽', 'LILLYMON': '花仙兽',
     'SHOGUNGEKOMON': '蛙王兽', 'MAGNADRAMON': '圣龙兽', 'VIKEMON': '维京兽', 'ROSEMON': '玫瑰兽',
+    'CHICOMON': '奇奇兽', 'LEAFMON': '叶叶兽', 'CHIBIMON': '小小兽', 'MINOMON': '蓑衣兽',
+    'VEEMON': '小V兽', 'WORMMON': '芋虫兽', 'EXVEEMON': 'XV兽', 'STINGMON': '毒蜂兽',
+    'PAILDRAMON': '神鹰龙兽', 'DINOBEEMON': '恐龙蜂兽', 'IMPERIAL DM': '帝皇龙甲兽 龙',
+    'IMPERIAL FM': '帝皇龙甲兽 斗士', 'IMPERIAL PM': '帝皇龙甲兽 圣骑士',
+    'RELEMON': '幼狐兽', 'POKOMON': '小狐兽', 'RENAMON': '妖狐兽', 'KYUBIMON': '九尾兽',
+    'YOUKOMON': '狐火兽', 'ICEDEVIMON': '冰恶魔兽', 'LYNXMON': '山猫兽', 'KUMBHIRAMON': '鼠神将兽',
+    'VIKARALAMON': '猪神将兽', 'TAOMON': '道袍兽', 'DOUMON': '道魔兽', 'CATURAMON': '狗神将兽',
+    'INDARAMON': '马神将兽', 'SAKUYAMON': '巫女兽', 'KUZUHAMON MM': '葛叶兽 巫女',
+    'PARASIMON': '寄生兽', 'SAKUYAMON X': '巫女兽X',
+    'JYARIMON': '吉利兽', 'GIGIMON': '基基兽', 'GUILMON': '基尔兽', 'SIESAMON': '狮子兽',
+    'GROWMON ORANGE': '古拉兽 橙', 'GROWMON': '古拉兽', 'VAJRAMON': '牛神将兽', 'MAJIRAMON': '龙神将兽',
+    'MIHIRAMON': '虎神将兽', 'MEGALOGROWMON O': '大古拉兽 橙', 'MEGALOGROWMON': '大古拉兽', 'SANDIRAMON': '蛇神将兽',
+    'DUKEMON': '红莲骑士兽', 'DUKEMON X': '红莲骑士兽X', 'MEGIDRAMON': '魔龙兽', 'DUKEMON CM': '红莲骑士兽 深红',
+    'ZERIMON': '泽利兽', 'GUMMYMON': '古米兽', 'TERRIERMON': '特利尔兽', 'GALGOMON': '加尔古兽',
+    'TURUIEMON': '兔耳兽', 'HARPYMON': '鸟妖兽', 'WENDIMON': '温迪兽', 'RAPIDMON': '疾速兽',
+    'SINDURAMON': '鸡神将兽', 'MAKURAMON': '猴神将兽', 'ANDIRAMON DEVA': '兔神将兽', 'PAJIRAMON': '羊神将兽',
+    'ANDIRAMON': '安迪兽', 'SAINTGALGOMON': '圣加尔古兽', 'CHERUBIMON VIRT': '智天使兽 善', 'CHERUBIMON VICE': '智天使兽 恶',
+    'RAPIDMON ARMOR': '疾速兽 装甲', 'MOKUMON': '烟烟兽', 'PETIMERAMON': '小火焰兽', 'FLAMON': '火焰斗士兽',
+    'GOTTSUMON': '岩石兽', 'AGNIMON': '阿古尼兽', 'STARMON': '星星兽', 'GROTTEMON': '岩洞兽',
+    'ALDAMON': '阿尔达兽', 'VRITRAMON': '火龙斗士兽', 'SUPERSTARMON': '超级星星兽', 'GIGASMON': '巨人兽',
+    'DARKSUPERSTAR': '黑暗超级星星兽', 'KAISERGREYMON': '皇帝暴龙兽', 'ANCIENTGREYMON': '古代暴龙兽', 'ANCIENTVOLCAMON': '古代火山兽',
+    'SUSANOOMON': '须佐之男兽', 'CHOROMON': '小机械兽', 'CAPRIMON': '卡普利兽', 'KOKABUTERIMON': '小比多兽',
+    'KOKUWAMON': '小锹形兽', 'BLITZMON': '闪电斗士兽', 'THUNDERBALLMON': '雷球兽', 'MERCUREMON': '水银兽',
+    'BLADEKUWAGAMON': '刃锹形兽', 'RHINO KABUTERI': '犀牛比多兽', 'BOLGMON': '雷鸣兽', 'SEPHIROTHMON': '生命树兽',
+    'METALLIFEKUWAGA': '金属锹形兽', 'WISEMON': '贤者兽', 'ANCIENTBEATMON': '古代甲虫兽', 'GRANDISKUWAGA': '大锹形兽',
+    'ANCIENTWISEMON': '古代贤者兽', 'MURMUKUSMON': '默尔姆兽', 'POPOMON': '波波狮兽', 'FRIMON': '福里兽',
+    'LIOLLMON': '小狮兽', 'LOUWEMON': '狮斗士兽', 'LIAMON': '狮王兽', 'DUSKMON': '暗黑斗士兽',
+    'MADLEOMON': '狂狮兽', 'RAIHIMON': '雷狮兽', 'KAISERLEOMON': '皇帝狮兽', 'LOADERLEOMON': '机械狮兽',
+    'VELGRMON': '维尔古兽', 'SKULLSATAMON': '骷髅撒旦兽', 'LUCEMON FM': '路西法兽 堕落', 'DEATHMON': '死神兽',
+    'DINOTIGERMON': '恐龙虎兽', 'ANC SPHINXMON': '古代狮身兽', 'ALGOMON': '算法兽', 'METALGREYMON VA': '机械暴龙兽 疫苗',
+    'ANOMALOCARIMON': '奇虾兽', 'NEODEVIMON': '新恶魔兽', 'DONEDEVIMON': '混沌恶魔兽', 'WARGREYMON': '战斗暴龙兽',
+    'OMEGAMON': '奥米加兽', 'GORIMON': '猩猩兽', 'DOKUGUMON': '毒蜘蛛兽', 'WEREGARURUMON': '兽人加鲁鲁兽',
+    'PARROTMON': '鹦鹉兽', 'VALVEMON': '阀门兽', 'BIGMAMEMON': '大豆豆兽', 'OROCHIMON': '八岐大蛇兽',
+    'WARUSEADRAMON': '恶海龙兽', 'NIDHOGGMON': '尼德霍格兽', 'METALGARURUMON': '钢铁加鲁鲁兽', 'TINKERMON': '小精灵兽',
+    'POMUMON': '苹果兽', 'FAIRIMON': '风之斗士兽', 'ARBORMON': '树木兽', 'ZASSOUMON': '杂草兽',
+    'JETSILPHYMON': '喷射风精兽', 'SHUTUMON': '风神兽', 'PETALDRAMON': '花瓣龙兽', 'PEACOCKMON': '孔雀兽',
+    'ZAMIELMON': '萨米尔兽', 'ANCIENTIRISMON': '古代彩虹兽', 'LOTUSMON': '莲花兽', 'ANCIENTTROIAMON': '古代木马兽',
+    'LORDKNIGHTMON': '公爵骑士兽', 'HIYARIMON': '冰冰兽', 'BEARMON': '小熊兽', 'SNOWGOBLIMON': '雪哥布林兽',
+    'CHACKMON': '冰之斗士兽', 'GRYZMON': '灰熊兽', 'ICEMON': '冰块兽', 'DAIPENMON': '大企鹅兽',
+    'BLIZZARMON': '暴风雪兽', 'PANJYAMON X': '冰狮兽X', 'ASTAMON': '阿斯塔兽', 'OLEGMON': '奥列格兽',
+    'FROSVELGRMON': '冰霜维尔古兽', 'ANC MEGATHERIUM': '古代大地懒兽', 'DYNASMON': '王龙骑士兽', 'WANYAMON': '汪汪兽',
+    'STRABIMON': '小狼兽', 'WOLFMON': '狼斗士兽', 'DOBERMON': '杜宾兽', 'RANAMON': '水之斗士兽',
+    'EBIDRAMON': '虾龙兽', 'BEOWOLFMON': '贝奥狼兽', 'GARUMMON': '加鲁姆兽', 'CALAMARAMON': '乌贼兽',
+    'SIRENMON': '海妖兽', 'SPLASHMON': '水花兽', 'MAGNAGARURUMON': '威猛加鲁鲁兽', 'ANC GARURUMON': '古代加鲁鲁兽',
+    'ANC MERMAIMON': '古代人鱼兽',
 }
 
 # Attacks, by their internal name (MOVES[i][0] in digimon_data.py).
@@ -93,6 +138,18 @@ MOVES = {
     'FLOWER CANON': '花之炮', 'TOAD SONG': '蛙之歌', 'MUSICAL FIST': '音乐之拳', 'FIRE TORNADO': '火焰龙卷',
     'HOLY FLAME': '神圣火焰', 'ARCTIC BLIZZ': '北极暴风雪', 'MJOLLNIR': '雷神之锤', 'THORN WHIP': '荆棘鞭',
     'FORBIDN TEMP': '禁断的诱惑',
+    'VEE HEADBUTT': 'V头槌', 'BOOM PUNCH': '连环拳', 'SILK THREAD': '丝线', 'STICKY NET': '粘网',
+    'CRITICAL STR': '致命一击', 'VEE LASER': 'V激光', 'MOON SHOOTER': '月光射击', 'SPIKING STR': '尖刺突击',
+    'ESPADA BLADE': '双剑', 'DESPERADO BL': '亡命冲击波', 'DUAL NEEDLE': '双针', 'HELL MASQUE': '地狱假面',
+    'MEGA CRUSHER': '巨型粉碎', 'POSITRON LSR': '正电子激光', 'SPLENDOR BLD': '光辉之刃',
+    'OMEGA BLADE': '终极之刃', 'TRANSCEND SW': '超越之剑',
+    'POWER PAW': '力量之爪', 'DIAMOND STRM': '钻石风暴', 'DRAGON WHEEL': '龙之轮', 'FOX TAIL INF': '狐尾烈焰',
+    'FOXFIRE': '狐火', 'HELL WHEEL': '地狱之轮', 'FROZEN CLAW': '冰冻之爪', 'LYNX DANCE': '山猫之舞',
+    'RAT BLADE': '鼠之刃', 'VAJRA STAFF': '金刚杖', 'WILD RUSH': '野性冲撞', 'TUSK QUAKE': '獠牙震',
+    'TALISMAN': '光之符咒', 'THOUSND SPL': '千符咒', 'DARK TALISMN': '暗之符咒', 'CURSE FLAME': '诅咒之火',
+    'SWORD DANCE': '剑之舞', 'DEVA FANG': '神将之牙', 'HORSE KICK': '马踢', 'GALE RUSH': '疾风冲击',
+    'SPIRIT STRK': '灵魂一击', 'AMETHYST WND': '紫晶之风', 'DARK STAFF': '暗之杖', 'KUZUHA FLAME': '葛叶之火',
+    'PARASITE': '寄生', 'MIND CONTROL': '精神控制', 'X SPIRIT': 'X之魂', 'PURIFY RAY': '净化之光',
 }
 
 ITEMS = {
@@ -125,6 +182,12 @@ AREAS = {
     'FILE ISLAND': '文件岛', 'GEKO CASTLE': '青蛙城', 'DIGI SEA': '数码海', 'SERVER CONT': '服务器大陆',
     'HIGHTON VIEW': '高地瞭望台', 'DARK OCEAN': '黑暗之海', 'MYOTIS CASTLE': '吸血魔城',
     'GENNAI HOUSE': '源治之家',
+    'ODAIBA': '台场', 'DIGIMON KAISER': '数码兽凯撒', 'DIGI-EGG RUINS': '数码蛋遗迹',
+    'CONTROL SPIRE': '控制塔', 'KAISER BASE': '凯撒基地', 'DARK TOWER': '黑暗之塔',
+    'BLACK GEAR': '黑色齿轮', 'DIGITAL WORLD': '数码世界',
+    'SHINJUKU': '新宿', 'HYPNOS TOWER': '催眠塔', 'DIGITAL FIELD': '数码领域',
+    'DEVA TEMPLE': '神将神殿', 'WARRIOR RUINS': '斗士遗迹', 'ROYAL CASTLE': '皇家城堡',
+    'D-REAPER ZONE': '死神区域', 'SOVEREIGN GATE': '四圣兽之门',
 }
 
 AVATARS = {
@@ -134,7 +197,7 @@ AVATARS = {
 
 # Region labels: the versions stay "VER.1".."VER.5"; the catch-all and the
 # Adventure version are translated.
-MISC = {'ALL': '全部', 'ADVENTURE': '冒险'}
+MISC = {'ALL': '全部', 'ADVENTURE': '冒险', 'IMPERIAL': '帝皇', 'VITAL EX': '活力EX'}
 
 # English display string -> Chinese, for L(). Moves are not in here: they have
 # their own per-language table (move_names.h).
