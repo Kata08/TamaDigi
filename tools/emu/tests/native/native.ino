@@ -57,8 +57,10 @@ void seedLegacy() {
   }
   require(seed.putBytes("party", oldParty, sizeof(oldParty)) == sizeof(oldParty), "legacy party failed");
   PartyMon oldBox[BOX_V323_SLOTS];
+  // Real Digidex numbers: this fixture once used 258+, from the engine's
+  // 386-creature days, and the load correctly discards a number past DEX_COUNT.
   for (int index = 0; index < BOX_V323_SLOTS; index++) {
-    oldBox[index].dex = 258 + index;
+    oldBox[index].dex = 40 + index;
     oldBox[index].level = 50 + index;
   }
   require(seed.putBytes("box", oldBox, sizeof(oldBox)) == sizeof(oldBox), "legacy box failed");
@@ -76,7 +78,7 @@ void checkCollection() {
     require(party.slots[index].dex == 25 + index && party.slots[index].level == 40 + index,
             "short legacy party record lost");
   for (int index = 0; index < BOX_V323_SLOTS; index++)
-    require(party.box[index].dex == 258 + index && party.box[index].level == 50 + index,
+    require(party.box[index].dex == 40 + index && party.box[index].level == 50 + index,
             "18-slot legacy box lost");
   for (int index = BOX_V323_SLOTS; index < BOX_SLOTS; index++)
     require(party.box[index].empty(), "new box slots not empty");
