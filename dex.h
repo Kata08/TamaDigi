@@ -503,6 +503,14 @@ static const DigiEvo EVO_TBL[EVO_COUNT] = {
   { 160, 162, 0, 255, 0, 255, 15, 255 },  // SPLASHMON -> ANC GARURUMON
 };
 
+
+// Mega -> its next mode, made by a MODE CHIP (Pet::modeTarget()).
+struct ModeChange { int16_t from, to; };
+static const ModeChange MODE_TBL[] = {
+  { 114, 115 },  // IMPERIAL DM -> IMPERIAL FM
+  { 115, 116 },  // IMPERIAL FM -> IMPERIAL PM
+};
+#define MODE_COUNT 2
 // Which V-Pet version an egg comes from. A version owns a block of the dex
 // and its egg hatches into the version's Baby I.
 struct RegionInfo {

@@ -395,6 +395,16 @@ EVOLUTIONS = (
        _up(112, 114, MEGA_WINS), _up(113, 114, MEGA_WINS)]
 )
 
+# MODE CHANGES: a Mega that turns into another mode of itself, which the stage
+# clock cannot do (there is no stage after Mega). A MODE CHIP from the bag
+# makes the change; each Digimon has at most one next mode. By display name, so
+# the table cannot silently point at the wrong dex number when one moves.
+MODE_CHANGES = [
+    ('IMPERIAL DM', 'IMPERIAL FM'),   # Dragon Mode -> Fighter Mode, as in 02
+    ('IMPERIAL FM', 'IMPERIAL PM'),   # Fighter Mode -> Paladin Mode (the Omni Sword)
+]
+
+
 # VITAL EX: the Dims' trees. The version-only branches (out of Digimon another
 # version owns) must come FIRST, because the first matching branch wins and
 # Ver.1's own Greymon -> Metal Greymon would otherwise always match first.

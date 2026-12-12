@@ -26,6 +26,8 @@ enum : uint8_t {
   IT_DEFCHIP,
   IT_SPDCHIP,
   // APPEND-ONLY BELOW HERE
+  IT_DIGIEGG,     // hatches a spare Digimon of the current version into the party
+  IT_MODECHIP,    // turns a Mega into its next mode (MODE_TBL)
   ITEM_COUNT,
 };
 
@@ -34,6 +36,8 @@ enum ItemCategory : uint8_t {
   IC_HEAL,       // restores HP, in battle or out
   IC_CURE,       // clears an ailment
   IC_TRAIN,      // permanently raises one training stat, out of battle
+  IC_EGG,        // hatches a new Digimon into the party or box, out of battle
+  IC_MODE,       // a mode change for the pet, out of battle
 };
 
 // A scan chip whose param is this catches without rolling. It is a sentinel rather
@@ -67,6 +71,8 @@ static const ItemEntry ITEM_TBL[ITEM_COUNT] = {
   { "ATTACK CHIP",  IC_TRAIN, TRAIN_ATK,              5, 8 },
   { "DEFENSE CHIP", IC_TRAIN, TRAIN_DEF,              5, 8 },
   { "SPEED CHIP",   IC_TRAIN, TRAIN_SPE,              5, 8 },
+  { "DIGI-EGG",     IC_EGG,   0,                      0, 2 },
+  { "MODE CHIP",    IC_MODE,  0,                      0, 2 },
 };
 
 inline bool itemValid(ItemKey k) { return k > ITEM_NONE && k < ITEM_COUNT; }
@@ -76,15 +82,19 @@ inline const ItemEntry &itemEntry(ItemKey k) {
 inline bool itemIsBall(ItemKey k) {
   return itemValid(k) && itemEntry(k).category == IC_BALL;
 }
-// Usable from the bag on the main screen. Only training items: the pet has no
-// persistent HP or ailment outside a fight -- those live on the Combatant and
-// are discarded when it ends -- so a potion in the field would have nothing to
-// act on and would silently vanish.
+// Usable from the bag on the main screen: training, a Digi-Egg and a mode
+// change. Not potions: the pet has no persistent HP or ailment outside a fight
+// -- those live on the Combatant and are discarded when it ends -- so a potion
+// in the field would have nothing to act on and would silently vanish.
 inline bool itemUsableInField(ItemKey k) {
-  return itemValid(k) && itemEntry(k).category == IC_TRAIN;
+  if (!itemValid(k)) return false;
+  const uint8_t c = itemEntry(k).category;
+  return c == IC_TRAIN || c == IC_EGG || c == IC_MODE;
 }
-// Usable from inside a fight. Training is permanent and belongs to the care
-// sim, so it stays out of the battle bag.
+// Usable from inside a fight. Stated as what IS allowed, not as an exclusion:
+// a list of exclusions lets every category added later into the battle bag.
 inline bool itemUsableInBattle(ItemKey k) {
-  return itemValid(k) && itemEntry(k).category != IC_TRAIN;
+  if (!itemValid(k)) return false;
+  const uint8_t c = itemEntry(k).category;
+  return c == IC_BALL || c == IC_HEAL || c == IC_CURE;
 }

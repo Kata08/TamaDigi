@@ -182,6 +182,7 @@ Die fertigen Packs liegen schon in `web/sprites-ver1.pak` … `ver5.pak`. Du mus
 - **Unten**: 🍖 Füttern (Fleisch/Fisch/Pilz oder Protein) · 🌙 Licht/Schlafen · 🫧 Baden · 🏋 Training (Boxsack → Stärke, Reaktion → Tempo, Ball → Abwehr, Gedächtnisspiel → Freude)
 - **Wischen**: horizontal durch `TAMER · TEAM · [DIGIMON] · ERKUNDEN · BOSSE · DIGIDEX`, hoch = Statuskarte, runter = zurück, am Rand ziehen = blättern
 - **Name antippen** = Menü (Beutel, Einstellungen, Verabschieden); **Digimon antippen** = streicheln; **3 s halten** = freilassen
+- **Seltene Funde** nach einem Sieg gegen ein wildes Digimon (je 2 von 124 Losen pro gezogenem Item, also gut 1,6 %): **DIGI-EGG** – im Beutel benutzen, dann schlüpft ein Baby I der gespielten Version ins Team (oder in die Box, wenn das Team voll ist); dein eigenes Digimon bleibt, wie es ist. **MODE CHIP** – wechselt ein Mega in seinen nächsten Modus, ohne Level, Training oder Pflege zurückzusetzen: Imperialdramon Dragon Mode → Fighter Mode → Paladin Mode
 - **Nachts** (0–6 Uhr, Bildschirm aus) schläft dein Digimon von selbst, damit es nicht über Nacht wegläuft. Dafür muss die Uhrzeit in den Einstellungen gestellt sein.
 - **PWR kurz** = Bildschirm an/aus, **lang (4 s)** = ausschalten (die Uhr läuft weiter, dein Digimon altert also auch ausgeschaltet)
 - Sprache: Englisch (Standard), **Deutsch**, Spanisch, Französisch, Italienisch, Portugiesisch, **Chinesisch (vereinfacht)** – in den Einstellungen. Auf Chinesisch sind auch alle Digimon, Attacken, Items und Gebiete übersetzt (ohne Korrekturlesung durch Muttersprachler)

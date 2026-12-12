@@ -527,6 +527,13 @@ public:
   // to see which creature a switch landed on.
   int16_t eggPeek() const { return eggTarget; }
   int16_t rollInRegion(uint8_t r, uint8_t tier);
+  // Mode changes (a MODE CHIP from the bag): the next mode of the current
+  // Mega, or 0. modeChange() makes it; false when there is none to make.
+  int16_t modeTarget() const;
+  bool modeChange();
+  // A DIGI-EGG from the bag: hatches a spare Digimon of the current version
+  // into `out`, leaving this pet exactly as it was. False if none can hatch.
+  bool hatchSpareEgg(PartyMon &out);
   bool evoRuleApplies(const DigiEvo &e) const;  // version-only branches (VITAL EX)
   // THE digivolution answer: the first branch in EVO_TBL out of this form whose
   // conditions (care mistakes, training, wins) hold and whose target can be

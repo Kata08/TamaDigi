@@ -63,6 +63,7 @@ public:
   PartyMon slots[PARTY_SLOTS];
   PartyMon box[BOX_SLOTS];
 
+  bool hasRoom() const { return firstFree() >= 0 || boxFirstFree() >= 0; }
   void begin();                 // load from NVS
   uint8_t count() const;
   bool isFull() const { return count() >= PARTY_SLOTS; }

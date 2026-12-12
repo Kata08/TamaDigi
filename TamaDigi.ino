@@ -7140,6 +7140,7 @@ static void bagSay(const char *fmt, const char *arg) {
 // rather than silently consuming the item.
 static bool bagUseOnPet(ItemKey k) {
   const ItemEntry &e = itemEntry(k);
+  if (e.category == IC_MODE) return pet.modeChange();
   if (e.category != IC_TRAIN) return false;
   // The IV-bound ceiling applies here exactly as it does to the punching bag and
   // to a boss reward. An item that could push past trMaxFor() would make the IV
@@ -7225,7 +7226,20 @@ void bagTap(int16_t x, int16_t y) {
     int ry = BAG_ROW_Y(i);
     if (x < 76 || x > 390 || y < ry || y > ry + 50) continue;
     ItemKey k = bag.keyAt(idx);
-    if (!itemUsableInField(k) || pet.isEgg()) { sfxPlay(SFX_DENY); return; }
+    if (!itemUsableInField(k)) { sfxPlay(SFX_DENY); return; }
+    // A Digi-Egg hatches into the party, not onto the pet, so it works even
+    // while your own Digimon is still an egg.
+    if (itemEntry(k).category == IC_EGG) {
+      PartyMon m;
+      if (!party.hasRoom() || !pet.hatchSpareEgg(m) || !(party.add(m) || party.boxAdd(m))) {
+        sfxPlay(SFX_DENY); bagSay("%s", T(S_ITEM_NOUSE)); return;
+      }
+      bag.consume(k);
+      sfxPlay(SFX_HATCH);
+      bagSay(T(S_EGG_HATCHED), L(DEX_TBL[m.dex].name));
+      return;
+    }
+    if (pet.isEgg()) { sfxPlay(SFX_DENY); return; }
     if (!bagUseOnPet(k)) { sfxPlay(SFX_DENY); bagSay("%s", T(S_ITEM_NOUSE)); return; }
     bag.consume(k);
     sfxPlay(SFX_TAP);

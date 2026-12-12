@@ -53,7 +53,7 @@ static const char *const STRINGS[LANG_COUNT][STR_COUNT] = {
  "ELEGIDOS %u/%u", "LUCHAR", "BLOQUEADO", "DIGIMON", "%s derrotado!", "MEDALLA NUEVA!", "VOL %u", "CAJA %u/%u", "cambiar con %s: elige hueco", "CAJA", "TRAER", "solo con un huevo", "COMBATE LAN", "CREAR", "UNIRSE", "buscando...", "listo!", "version distinta", "crear o unirse", "rival: %u mons", "el rival se fue", "esperando al rival...", "OTRA VEZ", "HUIR", "de que version es el huevo", "%s +%u", "ya no puede entrenar mas", "ELIGE TU VERSION", "RETIRAR", "Retirarla ya?", "la siguiente digievoluciona un dia mas tarde", "digievoluciona un dia mas tarde",   "SIN SPRITES", "SOLTAR", "se va para siempre", "AL EQUIPO", "no se unira a tu equipo",
     "MOCHILA", "MOCHILA VACIA", "EXPLORAR", "Aparece un %s salvaje!", "%s ha huido!",
     "Has escapado!", "No has podido escapar!", "Usas un %s", "%s escaneado!", "Escaneo fallido!",
-    "Usas %s", "No ha hecho nada", "Encuentras %s!", "ACTIVAR", "CRIANDO", "LUZ %u", "REINICIAR", "Borrar todo?", "cada digimon, medalla y record se pierde", "TODOS", "CRIADOS", "EN MANO", "VARIANTE", "nada con este filtro", "HUECO", "NUMERO", "NIVEL", "AUDAZ", "FIRME", "VIVAZ", "RECIO", "ANIMOSO", "SERENO", "HOY", "%u/%u hoy", "cuidado hoy", "bien comido", "limpio", "contento", "descansado", "MEMORIA", "SECUENCIA %u", "MIRA", "TU TURNO", "ANIMO +%u", "A LA CAJA", "RECIBIENDO SPRITES", "%u archivos", "el juego vuelve al terminar", "Entreno: %u", "ATRIBUTO", "BEBE I", "BEBE II", "NOVATO", "CAMPEON", "ULTRA", "MEGA", "toca...",
+    "Usas %s", "No ha hecho nada", "Encuentras %s!", "ACTIVAR", "CRIANDO", "LUZ %u", "REINICIAR", "Borrar todo?", "cada digimon, medalla y record se pierde", "TODOS", "CRIADOS", "EN MANO", "VARIANTE", "nada con este filtro", "HUECO", "NUMERO", "NIVEL", "AUDAZ", "FIRME", "VIVAZ", "RECIO", "ANIMOSO", "SERENO", "HOY", "%u/%u hoy", "cuidado hoy", "bien comido", "limpio", "contento", "descansado", "MEMORIA", "SECUENCIA %u", "MIRA", "TU TURNO", "ANIMO +%u", "A LA CAJA", "RECIBIENDO SPRITES", "%u archivos", "el juego vuelve al terminar", "Entreno: %u", "ATRIBUTO", "BEBE I", "BEBE II", "NOVATO", "CAMPEON", "ULTRA", "MEGA", "toca...", "Nacio %s!",
   },
   // ---------------- EN ----------------
   {
@@ -97,7 +97,7 @@ static const char *const STRINGS[LANG_COUNT][STR_COUNT] = {
    "NO SPRITES", "RELEASE", "gone for good", "TO PARTY", "it will not join your party",
     "BAG", "BAG EMPTY", "EXPLORE", "A wild %s appeared!", "%s fled!",
     "You got away!", "You could not get away!", "You used a %s", "%s was scanned!", "The scan failed!",
-    "Used %s", "It had no effect", "Found %s!", "MAKE ACTIVE", "RAISING", "LIGHT %u", "RESET GAME", "Erase everything?", "every Digimon, badge and record is gone", "ALL", "RAISED", "CAUGHT", "VARIANTE", "nothing matches this filter", "SLOT", "NUMBER", "LEVEL", "BOLD", "STURDY", "BRISK", "HARDY", "EAGER", "CALM", "TODAY", "%u/%u today", "cared for today", "well fed", "clean", "happy", "rested", "MEMORY", "SEQUENCE %u", "WATCH", "YOUR TURN", "JOY +%u", "TO BOX", "RECEIVING SPRITES", "%u files", "the game resumes when done", "Training: %u", "ATTRIBUTE", "BABY I", "BABY II", "ROOKIE", "CHAMPION", "ULTIMATE", "MEGA", "tap...",
+    "Used %s", "It had no effect", "Found %s!", "MAKE ACTIVE", "RAISING", "LIGHT %u", "RESET GAME", "Erase everything?", "every Digimon, badge and record is gone", "ALL", "RAISED", "CAUGHT", "VARIANTE", "nothing matches this filter", "SLOT", "NUMBER", "LEVEL", "BOLD", "STURDY", "BRISK", "HARDY", "EAGER", "CALM", "TODAY", "%u/%u today", "cared for today", "well fed", "clean", "happy", "rested", "MEMORY", "SEQUENCE %u", "WATCH", "YOUR TURN", "JOY +%u", "TO BOX", "RECEIVING SPRITES", "%u files", "the game resumes when done", "Training: %u", "ATTRIBUTE", "BABY I", "BABY II", "ROOKIE", "CHAMPION", "ULTIMATE", "MEGA", "tap...", "%s hatched!",
   },
   // ---------------- FR ----------------
   {
@@ -140,7 +140,7 @@ static const char *const STRINGS[LANG_COUNT][STR_COUNT] = {
    "SANS SPRITES", "RELACHER", "parti pour de bon", "A L EQUIPE", "ne rejoindra pas l equipe",
     "SAC", "SAC VIDE", "EXPLORER", "Un %s sauvage apparait!", "%s a fui!",
     "Tu as pris la fuite!", "Impossible de fuir!", "Tu utilises un %s", "%s est scanne!", "Scan rate!",
-    "Tu utilises %s", "Aucun effet", "Tu trouves %s!", "RENDRE ACTIF", "EN ELEVAGE", "LUMIERE %u", "REINITIALISER", "Tout effacer?", "chaque digimon, badge et record est perdu", "TOUS", "ELEVES", "EN MAIN", "VARIANTE", "rien avec ce filtre", "CASE", "NUMERO", "NIVEAU", "AUDACE", "SOLIDE", "VIF", "ROBUSTE", "ARDENT", "CALME", "AUJOURD HUI", "%u/%u aujourd hui", "soigne aujourd hui", "bien nourri", "propre", "content", "repose", "MEMOIRE", "SEQUENCE %u", "REGARDE", "A TOI", "JOIE +%u", "A LA BOITE", "RECEPTION DES SPRITES", "%u fichiers", "le jeu reprend a la fin", "Entrainement: %u", "ATTRIBUT", "BEBE I", "BEBE II", "DISCIPLE", "CHAMPION", "ULTIME", "MEGA", "touche...",
+    "Tu utilises %s", "Aucun effet", "Tu trouves %s!", "RENDRE ACTIF", "EN ELEVAGE", "LUMIERE %u", "REINITIALISER", "Tout effacer?", "chaque digimon, badge et record est perdu", "TOUS", "ELEVES", "EN MAIN", "VARIANTE", "rien avec ce filtre", "CASE", "NUMERO", "NIVEAU", "AUDACE", "SOLIDE", "VIF", "ROBUSTE", "ARDENT", "CALME", "AUJOURD HUI", "%u/%u aujourd hui", "soigne aujourd hui", "bien nourri", "propre", "content", "repose", "MEMOIRE", "SEQUENCE %u", "REGARDE", "A TOI", "JOIE +%u", "A LA BOITE", "RECEPTION DES SPRITES", "%u fichiers", "le jeu reprend a la fin", "Entrainement: %u", "ATTRIBUT", "BEBE I", "BEBE II", "DISCIPLE", "CHAMPION", "ULTIME", "MEGA", "touche...", "%s a eclos!",
   },
   // ---------------- DE ----------------
   {
@@ -183,7 +183,7 @@ static const char *const STRINGS[LANG_COUNT][STR_COUNT] = {
    "SPRITES FEHLEN", "FREILASSEN", "fuer immer weg", "INS TEAM", "kommt nicht ins team",
     "BEUTEL", "BEUTEL LEER", "ERKUNDEN", "Ein wildes %s erscheint!", "%s ist geflohen!",
     "Du bist entkommen!", "Flucht gescheitert!", "Du nutzt einen %s", "%s gescannt!", "Scan fehlgeschlagen!",
-    "%s benutzt", "Keine Wirkung", "%s gefunden!", "AKTIV MACHEN", "WIRD AUFGEZOGEN", "LICHT %u", "ZURUCKSETZEN", "Alles loschen?", "jedes Digimon, Orden und Rekord ist weg", "ALLE", "AUFGEZOGEN", "DABEI", "VARIANTE", "nichts mit diesem Filter", "PLATZ", "NUMMER", "LEVEL", "KUEHN", "ROBUST", "FLINK", "ZAEH", "EIFRIG", "RUHIG", "HEUTE", "%u/%u heute", "heute gepflegt", "gut genaehrt", "sauber", "gluecklich", "ausgeruht", "MERKEN", "FOLGE %u", "SCHAU", "DU BIST DRAN", "FREUDE +%u", "IN DIE BOX", "EMPFANGE SPRITES", "%u Dateien", "danach geht es weiter", "Training: %u", "ATTRIBUT", "BABY I", "BABY II", "ROOKIE", "CHAMPION", "ULTRA", "MEGA", "tippen...",
+    "%s benutzt", "Keine Wirkung", "%s gefunden!", "AKTIV MACHEN", "WIRD AUFGEZOGEN", "LICHT %u", "ZURUCKSETZEN", "Alles loschen?", "jedes Digimon, Orden und Rekord ist weg", "ALLE", "AUFGEZOGEN", "DABEI", "VARIANTE", "nichts mit diesem Filter", "PLATZ", "NUMMER", "LEVEL", "KUEHN", "ROBUST", "FLINK", "ZAEH", "EIFRIG", "RUHIG", "HEUTE", "%u/%u heute", "heute gepflegt", "gut genaehrt", "sauber", "gluecklich", "ausgeruht", "MERKEN", "FOLGE %u", "SCHAU", "DU BIST DRAN", "FREUDE +%u", "IN DIE BOX", "EMPFANGE SPRITES", "%u Dateien", "danach geht es weiter", "Training: %u", "ATTRIBUT", "BABY I", "BABY II", "ROOKIE", "CHAMPION", "ULTRA", "MEGA", "tippen...", "%s geschluepft!",
   },
   // ---------------- IT ----------------
   {
@@ -226,7 +226,7 @@ static const char *const STRINGS[LANG_COUNT][STR_COUNT] = {
    "SENZA SPRITE", "LIBERA", "via per sempre", "AL GRUPPO", "non entrera nel gruppo",
     "ZAINO", "ZAINO VUOTO", "ESPLORA", "Appare un %s selvatico!", "%s e fuggito!",
     "Sei riuscito a fuggire!", "Non sei riuscito a fuggire!", "Usi un %s", "%s scansionato!", "Scansione fallita!",
-    "Usi %s", "Nessun effetto", "Trovi %s!", "RENDI ATTIVO", "IN ALLEVAMENTO", "LUCE %u", "AZZERA", "Cancellare tutto?", "ogni digimon, medaglia e record va perso", "TUTTI", "ALLEVATI", "CON TE", "VARIANTE", "nulla con questo filtro", "POSTO", "NUMERO", "LIVELLO", "AUDACE", "SOLIDO", "LESTO", "TENACE", "ARDITO", "CALMO", "OGGI", "%u/%u oggi", "curato oggi", "ben nutrito", "pulito", "contento", "riposato", "MEMORIA", "SEQUENZA %u", "GUARDA", "TOCCA A TE", "GIOIA +%u", "NEL BOX", "RICEZIONE SPRITE", "%u file", "il gioco riprende alla fine", "Allenamento: %u", "ATTRIBUTO", "BEBE I", "BEBE II", "PRINCIPIANTE", "CAMPIONE", "EVOLUTO", "MEGA", "tocca...",
+    "Usi %s", "Nessun effetto", "Trovi %s!", "RENDI ATTIVO", "IN ALLEVAMENTO", "LUCE %u", "AZZERA", "Cancellare tutto?", "ogni digimon, medaglia e record va perso", "TUTTI", "ALLEVATI", "CON TE", "VARIANTE", "nulla con questo filtro", "POSTO", "NUMERO", "LIVELLO", "AUDACE", "SOLIDO", "LESTO", "TENACE", "ARDITO", "CALMO", "OGGI", "%u/%u oggi", "curato oggi", "ben nutrito", "pulito", "contento", "riposato", "MEMORIA", "SEQUENZA %u", "GUARDA", "TOCCA A TE", "GIOIA +%u", "NEL BOX", "RICEZIONE SPRITE", "%u file", "il gioco riprende alla fine", "Allenamento: %u", "ATTRIBUTO", "BEBE I", "BEBE II", "PRINCIPIANTE", "CAMPIONE", "EVOLUTO", "MEGA", "tocca...", "%s e nato!",
   },
   // ---------------- PT ----------------
   {
@@ -269,7 +269,7 @@ static const char *const STRINGS[LANG_COUNT][STR_COUNT] = {
    "SEM SPRITES", "SOLTAR", "vai para sempre", "A EQUIPA", "nao entrara na equipa",
     "MOCHILA", "MOCHILA VAZIA", "EXPLORAR", "Um %s selvagem aparece!", "%s fugiu!",
     "Conseguiste fugir!", "Nao conseguiste fugir!", "Usas um %s", "%s digitalizado!", "Falhou o scan!",
-    "Usas %s", "Sem efeito", "Encontras %s!", "TORNAR ATIVO", "A CRIAR", "LUZ %u", "REINICIAR", "Apagar tudo?", "cada digimon, medalha e record perde-se", "TODOS", "CRIADOS", "NA MAO", "VARIANTE", "nada com este filtro", "LUGAR", "NUMERO", "NIVEL", "AUDAZ", "FIRME", "AGIL", "RIJO", "ANIMADO", "CALMO", "HOJE", "%u/%u hoje", "cuidado hoje", "bem alimentado", "limpo", "contente", "descansado", "MEMORIA", "SEQUENCIA %u", "OLHA", "E A TUA VEZ", "ANIMO +%u", "PARA A CAIXA", "A RECEBER SPRITES", "%u ficheiros", "o jogo volta no fim", "Treino: %u", "ATRIBUTO", "BEBE I", "BEBE II", "NOVATO", "CAMPEAO", "ULTIMATE", "MEGA", "toque...",
+    "Usas %s", "Sem efeito", "Encontras %s!", "TORNAR ATIVO", "A CRIAR", "LUZ %u", "REINICIAR", "Apagar tudo?", "cada digimon, medalha e record perde-se", "TODOS", "CRIADOS", "NA MAO", "VARIANTE", "nada com este filtro", "LUGAR", "NUMERO", "NIVEL", "AUDAZ", "FIRME", "AGIL", "RIJO", "ANIMADO", "CALMO", "HOJE", "%u/%u hoje", "cuidado hoje", "bem alimentado", "limpo", "contente", "descansado", "MEMORIA", "SEQUENCIA %u", "OLHA", "E A TUA VEZ", "ANIMO +%u", "PARA A CAIXA", "A RECEBER SPRITES", "%u ficheiros", "o jogo volta no fim", "Treino: %u", "ATRIBUTO", "BEBE I", "BEBE II", "NOVATO", "CAMPEAO", "ULTIMATE", "MEGA", "toque...", "%s nasceu!",
   },
   // ---------------- ZH (simplified Chinese; drawn with the CJK pixel font) ----------------
   {
@@ -294,7 +294,7 @@ static const char *const STRINGS[LANG_COUNT][STR_COUNT] = {
     "找到了 %s!", "设为当前", "培育中", "亮度 %u", "重置游戏", "全部删除?", "所有数码兽, 徽章和纪录都会消失", "全部", "培育过", "捕获", "异色",
     "没有符合的结果", "栏位", "编号", "等级", "大胆", "坚韧", "敏捷", "强壮", "热情", "冷静", "今天", "今天 %u/%u", "今天照顾过了",
     "吃饱了", "干净", "开心", "休息好了", "记忆", "序列 %u", "看好", "轮到你了", "快乐 +%u", "放入盒子", "正在接收图像", "%u 个文件",
-    "完成后游戏继续", "训练: %u", "属性", "幼年期I", "幼年期II", "成长期", "成熟期", "完全体", "究极体", "点击...",
+    "完成后游戏继续", "训练: %u", "属性", "幼年期I", "幼年期II", "成长期", "成熟期", "完全体", "究极体", "点击...", "%s孵化了!",
   },
 };
 

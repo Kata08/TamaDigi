@@ -180,6 +180,7 @@ enum StrId : uint8_t {
   S_ATTR,             // card label: Vaccine / Data / Virus / Free
   S_STAGE_0, S_STAGE_1, S_STAGE_2, S_STAGE_3, S_STAGE_4, S_STAGE_5,
   S_TAP_MORE,         // under a battle message: tap for the next one
+  S_EGG_HATCHED,      // "%s hatched!" -- a Digi-Egg from the bag, into the party
   STR_COUNT
 };
 

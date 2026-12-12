@@ -156,6 +156,7 @@ ITEMS = {
     'SCAN CHIP': '扫描芯片', 'SUPER SCAN': '超级扫描', 'HYPER SCAN': '高级扫描', 'MASTER SCAN': '大师扫描',
     'SM RECOVERY': '小恢复', 'MD RECOVERY': '中恢复', 'LG RECOVERY': '大恢复', 'ALL CURE': '万能药',
     'ATTACK CHIP': '攻击芯片', 'DEFENSE CHIP': '防御芯片', 'SPEED CHIP': '速度芯片',
+    'DIGI-EGG': '数码蛋', 'MODE CHIP': '模式芯片',
 }
 
 ELEMENTS = {
