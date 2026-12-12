@@ -16,6 +16,7 @@
     "label_test",
     "link_test",
     "lossy_test",
+    "modechip_test",
     "moves_test",
     "palette_test",
     "persist_test",

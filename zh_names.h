@@ -4,7 +4,7 @@
 // English display name -> simplified Chinese, sorted by the English bytes
 // (strcmp order) so L() can binary-search it.
 struct ZhName { const char *en, *zh; };
-#define ZH_NAME_COUNT 376
+#define ZH_NAME_COUNT 378
 static const ZhName ZH_NAMES[ZH_NAME_COUNT] = {
   { "ADVENTURE", "冒险" },
   { "AGNIMON", "阿古尼兽" },
@@ -91,6 +91,7 @@ static const ZhName ZH_NAMES[ZH_NAME_COUNT] = {
   { "DEVIL PEAK", "恶魔峰" },
   { "DEVIMON", "恶魔兽" },
   { "DIGI SEA", "数码海" },
+  { "DIGI-EGG", "数码蛋" },
   { "DIGI-EGG RUINS", "数码蛋遗迹" },
   { "DIGIMON KAISER", "数码兽凯撒" },
   { "DIGITAL FIELD", "数码领域" },
@@ -241,6 +242,7 @@ static const ZhName ZH_NAMES[ZH_NAME_COUNT] = {
   { "MILLENNIUMON", "千年兽" },
   { "MINOMON", "蓑衣兽" },
   { "MISTY TREES", "迷雾森林" },
+  { "MODE CHIP", "模式芯片" },
   { "MOJYAMON", "毛毛兽" },
   { "MOKUMON", "烟烟兽" },
   { "MONOCHROMON", "独角龙兽" },

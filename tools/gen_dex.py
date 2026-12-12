@@ -121,6 +121,18 @@ def main():
         w(f"  {{ {f}, {t}, {a}, {b}, {c}, {d}, {wn}, {rg} }},  // {bn[f][3]} -> {bn[t][3]}{note}\n")
     w("};\n\n")
 
+    # Mode changes (a MODE CHIP from the bag): Mega -> another mode of itself.
+    byname = {r[3]: r[0] for r in D.ROSTER}
+    w("\n// Mega -> its next mode, made by a MODE CHIP (Pet::modeTarget()).\n")
+    w("struct ModeChange { int16_t from, to; };\n")
+    w("static const ModeChange MODE_TBL[] = {\n")
+    for a, b in D.MODE_CHANGES:
+        fa, fb = byname[a], byname[b]
+        assert bn[fa][4] == 5 and bn[fb][4] == 5, (a, b)
+        w(f"  {{ {fa}, {fb} }},  // {a} -> {b}\n")
+    w("};\n")
+    w("#define MODE_COUNT %d\n" % len(D.MODE_CHANGES))
+
     w("// Which V-Pet version an egg comes from. A version owns a block of the dex\n"
       "// and its egg hatches into the version's Baby I.\n")
     w("struct RegionInfo {\n  const char *name;\n  uint16_t lo, hi;\n"

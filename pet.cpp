@@ -783,6 +783,53 @@ bool Pet::evoRuleApplies(const DigiEvo &e) const {
   return e.region == EVO_ANY_REGION || e.region == region;
 }
 
+// A mode change is not a digivolution: the stage clock has nothing after Mega,
+// so it is an item that makes it (MODE CHIP). The creature keeps its level,
+// training, care and record; only the form changes, and the new form's
+// signature attacks are offered the same way a digivolution offers them.
+int16_t Pet::modeTarget() const {
+  if (isEgg()) return 0;
+  for (uint8_t i = 0; i < MODE_COUNT; i++)
+    if (MODE_TBL[i].from == speciesId && speciesShowable(MODE_TBL[i].to))
+      return MODE_TBL[i].to;
+  return 0;
+}
+
+bool Pet::modeChange() {
+  if (ceremony != CER_NONE) return false;
+  int16_t next = modeTarget();
+  if (!next) return false;
+  prevSpeciesId = speciesId;
+  speciesId = next;
+  registerSpecies(speciesId);
+  uint8_t entry = STAGE_ENTRY[DEX_TBL[speciesId].stage % STAGE_COUNT];
+  if (entry > 0 && lastLearnLevel >= entry) lastLearnLevel = entry - 1;
+  checkLearnGates();
+  checkMedals();
+  sfxPlay(SFX_EVOLVE);
+  evolveUntil = millis() + EVOLVE_ANIM_MS;
+  save();
+  return true;
+}
+
+// The egg is rolled exactly as the pet's own next egg would be (version,
+// rarity, art on the card), and hatched in a scratch Pet the same way a wild
+// foe is built, so the spare gets the same IV rolls and level-1 moves as any
+// hatchling. Nothing about THIS pet changes, and it is not registered in the
+// Digidex: registration means "you raised it", which happens when it is made
+// the active Digimon from the party.
+bool Pet::hatchSpareEgg(PartyMon &out) {
+  int16_t dex = pickEggSpecies();
+  if (dex < 1 || dex > DEX_COUNT || !speciesShowable(dex)) return false;
+  Pet egg;
+  egg.dbgHatchAs(dex, false);
+  if (egg.speciesId != dex) return false;
+  out = egg.toPartyMon();
+  out.nick[0] = 0;
+  out.medals = 0;
+  return true;
+}
+
 // THE digivolution answer: the first branch out of the current form whose
 // conditions hold and whose target this player can actually be shown. 0 means
 // none does -- a Champion that has not won enough stays a Champion.
