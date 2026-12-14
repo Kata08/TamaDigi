@@ -71,7 +71,7 @@ static const ItemEntry ITEM_TBL[ITEM_COUNT] = {
   { "ATTACK CHIP",  IC_TRAIN, TRAIN_ATK,              5, 8 },
   { "DEFENSE CHIP", IC_TRAIN, TRAIN_DEF,              5, 8 },
   { "SPEED CHIP",   IC_TRAIN, TRAIN_SPE,              5, 8 },
-  { "DIGI-EGG",     IC_EGG,   0,                      0, 2 },
+  { "DIGI-EGG",     IC_EGG,   0,                      0, 6 },
   { "MODE CHIP",    IC_MODE,  0,                      0, 2 },
 };
 

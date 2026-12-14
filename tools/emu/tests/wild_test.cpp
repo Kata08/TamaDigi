@@ -57,18 +57,18 @@ int main(){
 
   // ---- weighted drops ------------------------------------------------------
   uint32_t total = grown.weightTotal();
-  // 124 since the DIGI-EGG and MODE CHIP (2 each) were appended.
-  ck(total == 124, "the drop table weighs what the catalogue says");
+  // 128 since the DIGI-EGG (6, raised from 2) and MODE CHIP (2) were appended.
+  ck(total == 128, "the drop table weighs what the catalogue says");
   ck(grown.weightedDrop(0)==IT_SCANCHIP, "roll 0 lands on the first weight");
   ck(grown.weightedDrop(total-1)==IT_MODECHIP, "and the last roll on the last");
-  // The Master Ball is weight 1 of 124: it must be reachable and must not be
+  // The Master Ball is weight 1 of 128: it must be reachable and must not be
   // reachable one roll either side, or "rare" is an accident of arithmetic.
   uint32_t master = 0;
   for (uint32_t r=0;r<total;r++) if (grown.weightedDrop(r)==IT_MASTERSCAN) master++;
   ck(master==1, "the master ball is exactly one roll in the whole table");
 
   ItemKey ex[1] = { IT_SCANCHIP };
-  ck(grown.weightTotal(ex,1)==94, "excluding an item removes its weight");
+  ck(grown.weightTotal(ex,1)==98, "excluding an item removes its weight");
   bool never=true;
   for (uint32_t r=0;r<90;r++) if (grown.weightedDrop(r,ex,1)==IT_SCANCHIP) never=false;
   ck(never, "and it can no longer be drawn");
