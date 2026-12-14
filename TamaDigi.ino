@@ -40,7 +40,7 @@
 
 // Version del firmware. Subir este numero en cada release (y manifest.json para
 // el instalador web). Se muestra en la pantalla de ajustes y por serie al arrancar.
-#define FW_VERSION "1.2.0"
+#define FW_VERSION "1.2.1"
 
 Arduino_DataBus *bus = new Arduino_ESP32QSPI(
   LCD_CS, LCD_SCLK, LCD_SDIO0, LCD_SDIO1, LCD_SDIO2, LCD_SDIO3);
@@ -409,6 +409,8 @@ void galleryClampPage();
 void startMemoGame();
 void renderMemo();
 void memoTap(int16_t x, int16_t y);
+void gameTap(int16_t x, int16_t y);   // handleTouch() calls these on touch-down
+void spdTap(int16_t x, int16_t y);
 void leaveMemo();
 void memoPadPos(int i, int *cx, int *cy);
 int memoPadAt(int16_t x, int16_t y);
@@ -1790,6 +1792,8 @@ bool inPetZone(int16_t x, int16_t y) {
 }
 
 // el toque se resuelve al LEVANTAR el dedo para distinguir tap de deslizar
+// (except in the ball game and the reaction test: see tapTaken below)
+static bool tapTaken = false;
 void handleTouch() {
   static uint32_t lastPoll = 0;
   if (millis() - lastPoll < 20) return;  // 50 Hz le sobra a un dedo
@@ -1829,6 +1833,19 @@ void handleTouch() {
     if (screenOff) pet.setScreenOff(false);        // waking the screen wakes it
     screenOff = false;
     lastInteract = millis();
+    // The ball game and the reaction test count a touch the instant it LANDS,
+    // the way the punching bag always has. Resolved on release, a tap was
+    // tested against where the ball or the target was when the finger came
+    // UP, using where it went DOWN: a falling ball travels out of reach in a
+    // normal tap's 100-200 ms, and a target can expire first, so taps that
+    // were on target did not register. A swipe still starts here too and
+    // still resolves on release, so leaving the game by swipe is unchanged;
+    // tapTaken only stops the same touch counting twice.
+    tapTaken = false;
+    if (!swallowGesture && (gameOpen || spdOpen)) {
+      if (gameOpen) gameTap(x, y); else spdTap(x, y);
+      tapTaken = true;
+    }
   } else if (pressed) {  // sigue apoyado
     tXl = x;
     tYl = y;
@@ -1866,7 +1883,7 @@ void handleTouch() {
     if (!holdFired && !swallowGesture) {
       if (abs(dx) > 80 && abs(dy) < 70 && dt < 800) onSwipe(dx > 0 ? 1 : -1);
       else if (abs(dy) > 80 && abs(dx) < 70 && dt < 800) onSwipeV(dy > 0 ? 1 : -1);
-      else if (dt < 1500 && abs(dx) < 40 && abs(dy) < 40) onTap(tX0, tY0);
+      else if (dt < 1500 && abs(dx) < 40 && abs(dy) < 40 && !tapTaken) onTap(tX0, tY0);
     }
     rimActive = false;
   }
